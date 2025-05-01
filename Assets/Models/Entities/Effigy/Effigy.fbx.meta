@@ -1,0 +1,452 @@
+fileFormatVersion: 2
+guid: c5ade50242080cc40b8caf3301120b92
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ArmPiston
+    second: {fileID: 2100000, guid: 41f904a130326f743bf4266a6cb24960, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BackFrame
+    second: {fileID: 2100000, guid: 70288da5edb998649a82f1e78e0016e6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BackFrameCouple
+    second: {fileID: 2100000, guid: 2291b5fa73f42c040b42a38d28d54a3f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BaseFrame
+    second: {fileID: 2100000, guid: 7b0ed8cc000ad1444bd7da58883a6d87, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BodyThinPlating
+    second: {fileID: 2100000, guid: b139268b4f644d14ea3b9926070ba329, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cage
+    second: {fileID: 2100000, guid: 1cd9c572d9030cf4d8837f0063099d37, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ClawCasing
+    second: {fileID: 2100000, guid: 3549b2c2c4be32947bd6cc9380fd914e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ClawFrame
+    second: {fileID: 2100000, guid: b94f122ef801abe48940435a3e064d54, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Exhausts
+    second: {fileID: 2100000, guid: 7605f42aa906c284b94f158ca36c138f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Eye
+    second: {fileID: 2100000, guid: 6550ba8135576864dbee53ef8c65c22e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: EyeCabling1
+    second: {fileID: 2100000, guid: 0b4606f0e2abdef4cafb3a2828bc0824, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: EyeCabling2
+    second: {fileID: 2100000, guid: f86b970012bcefb4f8919a16ec3e8b40, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: EyeCasingWhole
+    second: {fileID: 2100000, guid: f1d15b972ecd2f8438f3f5af3ee47371, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: EyeFrame
+    second: {fileID: 2100000, guid: ea8d53fffd4f8d349aec6989fa03f5a1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FingerJoint
+    second: {fileID: 2100000, guid: c6782d537fb5ad846a59d5589c13dce8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FootJoint
+    second: {fileID: 2100000, guid: d9075483fca2bce43a51df423948f0aa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FrontShell
+    second: {fileID: 2100000, guid: 231c7ea8171b29c4ea0ac7e1ac194bb3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GearFrontCover
+    second: {fileID: 2100000, guid: 6cf9d018122ddf74c9806eb2a17d8eba, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hand
+    second: {fileID: 2100000, guid: ba49685452926914ab69774287d5bfd7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: HandJoints
+    second: {fileID: 2100000, guid: f804d908b89140a45842659d27903d08, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: IntakeBlades
+    second: {fileID: 2100000, guid: 8f917f18b386b2f43a981236810fbe2d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: JointConnectionCap
+    second: {fileID: 2100000, guid: 9bc8253925e691f4b9f2860bd04c11f7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KneeGear
+    second: {fileID: 2100000, guid: b0668bab35ddcdf4085567dd9fe55b54, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KneeJoint1
+    second: {fileID: 2100000, guid: e8e56992c214afd4aa0e438efa0e18d0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KneeJointCap
+    second: {fileID: 2100000, guid: 3fff74b1dcea6a141a417f9648048e7d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KneeJointRotat
+    second: {fileID: 2100000, guid: 3f2d9699665c64445af21925e4589c43, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LeftARmCabling
+    second: {fileID: 2100000, guid: f2ced38a2efb2044997ddb79a305c772, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LeftArmCabling2
+    second: {fileID: 2100000, guid: c76a8339241133c4ba92254e77b3ee4b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LeftArmCabling2.001
+    second: {fileID: 2100000, guid: 611642294b98add4d9acf0d88a0d2ec3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LeftArmPlating
+    second: {fileID: 2100000, guid: deff09292eb7ba540821cf4add590544, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LeftHandGlow
+    second: {fileID: 2100000, guid: 695bc181e5eb45c4a9eadb9ce8ba6111, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LeftLowerArmCabling
+    second: {fileID: 2100000, guid: ded361391c4f435438463623661ab2fb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LeftShoulder
+    second: {fileID: 2100000, guid: 2d7fe17aa3dfd7d41ad20daae6c93a5c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LegCable
+    second: {fileID: 2100000, guid: 530c135f99a7e1d428cbd5edd508b7f3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LegCasing
+    second: {fileID: 2100000, guid: cea7eeb95a533914086958096f3fcc91, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LoosePlating
+    second: {fileID: 2100000, guid: 9c61fabcfdc12c5418d5b43fa510be9f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LowerFinger
+    second: {fileID: 2100000, guid: 8d1fc8830a27e5845ad9b438d4e398d1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LowerLegFrame
+    second: {fileID: 2100000, guid: c0d25003785ee484196f6c74275ea6df, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LowerLegPadding
+    second: {fileID: 2100000, guid: 7b805028872caab42babff3392c7acac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MainBodyCable
+    second: {fileID: 2100000, guid: 0312d63220efbce43943d4ebf5480d2f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.001
+    second: {fileID: 2100000, guid: e6b2ef817c331f04fb6b531018016c8c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.002
+    second: {fileID: 2100000, guid: e751d93ec194652439d635204c3f8fc0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Pelvis
+    second: {fileID: 2100000, guid: bbd82ef3f7478024eb81e8e920212365, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PelvisJoint
+    second: {fileID: 2100000, guid: acf25cd18bb0f5348949b2d7f0cf2a48, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PelvisSocket
+    second: {fileID: 2100000, guid: 081da00cebe5d0447a4112df38f405c3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RightArm
+    second: {fileID: 2100000, guid: a9c7d0cd89ebcab46ba6380764319397, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RightElbow
+    second: {fileID: 2100000, guid: 4fd8e8e1fc1a43040a933056227a27a2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RightJoint
+    second: {fileID: 2100000, guid: f241658b60c9297408b9f81213ab706b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RightLowerARm
+    second: {fileID: 2100000, guid: 8f1859108d83afb4b902491323adb715, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RightLowerArmCasing
+    second: {fileID: 2100000, guid: b4616be261e64194aa8d43898786a578, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RightShoulderConnectionDetail
+    second: {fileID: 2100000, guid: 6427a72947d582e44a84d88a98d8419c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RightShoulderJoint
+    second: {fileID: 2100000, guid: 10701b049a87e0449b724dfb05efed23, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RightWiring1
+    second: {fileID: 2100000, guid: 4ae856ecfc238a4479f84c2ac7ef3c15, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RightWiring2
+    second: {fileID: 2100000, guid: 4ac11b020d1fa224ea46b2ea33cb3eae, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RightWiring3
+    second: {fileID: 2100000, guid: d8de546eaed94634487533c59936eb7c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ShinCabling
+    second: {fileID: 2100000, guid: 517fde39278ac9c45b5cfaee676a6c12, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Shoulder Gear
+    second: {fileID: 2100000, guid: 9e742d63f4f98794aa4b6d0ac61b3295, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ShoulderMain
+    second: {fileID: 2100000, guid: df22c705e7b243743b3cc6e35579ecdc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ShoulderSocket
+    second: {fileID: 2100000, guid: 0af95476d2c89934e9bf05badcb99a39, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TorsoConnection
+    second: {fileID: 2100000, guid: 5dd65d82b2eaf77448cb0ce9d3e4617f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UpperFinger
+    second: {fileID: 2100000, guid: 8fc1d0bbd5d9500488d7f5ba0a999eb5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UpperLegCasing
+    second: {fileID: 2100000, guid: f97a40d334c1234489f83065f395f571, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UpperLegFrame
+    second: {fileID: 2100000, guid: b6311404e973eeb42a415cc18513298e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UpperLegJoint
+    second: {fileID: 2100000, guid: 60a71f946e9c28f4fb185c6f7e94de45, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UpperLegOut
+    second: {fileID: 2100000, guid: fbf076a87479bd6448d8edf266fa0269, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UpperLegSocket
+    second: {fileID: 2100000, guid: 2a20447dd6da318428eddf477f184cdd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: UpperLegWiring
+    second: {fileID: 2100000, guid: 2985d42214027cd499ab447c27bd9e6d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WireConnect
+    second: {fileID: 2100000, guid: 2e6dfa5a7c450904fb7791f8dbb42360, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: leftShoulderHinge
+    second: {fileID: 2100000, guid: 3a98d408cbb50d94bacd04fd16ff2673, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
