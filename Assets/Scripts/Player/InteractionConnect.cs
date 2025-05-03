@@ -24,7 +24,8 @@ public class InteractionConnect : MonoBehaviour
     {
         if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, Range))
         {
-            if(hit.collider.tag == "heldInteractable" || hit.collider.tag == "Interactable")
+            print(hit.collider.name);
+            if (hit.collider.tag == "heldInteractable" || hit.collider.tag == "Interactable")
             {
                 if (hit.collider.GetComponent<Interactable>() != null)
                 {
@@ -59,7 +60,7 @@ public class InteractionConnect : MonoBehaviour
         {
             interactable.Selected = true;
             float Distance = Vector3.Distance(transform.position, interactable.transform.position);
-            if(Distance > 1.1f)
+            if(Distance > 1.4f)
             {
                 interactable.ForcestopInteraction();
                 interactable.isInteracting = false;

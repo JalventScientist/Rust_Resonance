@@ -4,22 +4,32 @@ using UnityEngine.Events;
 
 public class Interactable : MonoBehaviour
 {
+    [HideInInspector]
     public Keybinds keybinds;
 
     public bool HeldInteraction = false;
     [SerializeField] bool requiresAltInteraction = false;
     public UnityEvent OnInteract;
 
+    //[HideInInspector]
     public bool isInteracting = false;
+    //[HideInInspector]
     public bool Selected = false;
     public bool LockMovement = false;
-    bool ForcedStop = false;
+    [HideInInspector]
+    public bool ForcedStop = false;
 
-    bool Debounce = false; //Only required by single Interaction
+    [HideInInspector]
+    public bool Debounce = false; //Only required by single Interaction
 
-    private void Start()
+    public virtual void Start()
     {
         keybinds = GameObject.FindWithTag("GlobalConfig").GetComponent<Keybinds>();
+
+        if (gameObject.tag != "Interactable")
+        {
+            gameObject.tag = "Interactable";
+        }
     }
     public virtual void Update()
     {

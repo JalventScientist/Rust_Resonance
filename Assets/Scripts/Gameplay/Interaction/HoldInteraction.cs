@@ -25,13 +25,10 @@ public class HoldInteraction : Interactable
         base.HeldInteract();
     }
 
-    private void Start()
+    public override void Start()
     {
         HeldInteraction = true;
-        if(gameObject.tag != "heldInteractable")
-        {
-            gameObject.tag = "heldInteractable";
-        }
+        base.Start();
     }
 
     public override void Update()

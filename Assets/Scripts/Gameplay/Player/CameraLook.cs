@@ -12,12 +12,14 @@ public class CameraLook : MonoBehaviour
     Vector3 FollowVelocity;
     Quaternion originalRotation;
 
-    public Transform DirectionChecker;
-
     public bool InfiniteX;
     public bool InfiniteY;
 
+    [SerializeField] Transform Camera;
+    [SerializeField] Transform Body;
+
     bool HoldingRight;
+    public bool Locked = false;
 
     private void Start()
     {
@@ -53,7 +55,9 @@ public class CameraLook : MonoBehaviour
             // Smoothly interpolate current values to target angles  
             FollowAngles = Vector3.SmoothDamp(FollowAngles, targetAngles, ref FollowVelocity, dampingTime);
 
-            transform.localRotation = originalRotation * Quaternion.Euler(-FollowAngles.x, FollowAngles.y, 0);
+            Camera.localRotation = originalRotation * Quaternion.Euler(-FollowAngles.x,0, 0);
+            Body.localRotation = originalRotation * Quaternion.Euler(0, FollowAngles.y, 0);
+            //transform.localRotation = originalRotation * Quaternion.Euler(-FollowAngles.x, FollowAngles.y, 0);
         }
     }
     private void Update()

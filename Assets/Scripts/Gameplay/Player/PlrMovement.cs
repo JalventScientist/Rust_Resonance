@@ -51,6 +51,7 @@ public class PlrMovement : MonoBehaviour
     KeyCode crouchKey;
 
     public bool Locked = false;
+    bool CompensateDebounce = false;
 
     private void Start()
     {
@@ -83,7 +84,7 @@ public class PlrMovement : MonoBehaviour
             sprintModifier -= (1 * 10f) * Time.deltaTime; 
         }
 
-        if (enableJump && Input.GetKeyDown(jumpKey) && isGrounded) {
+        if (enableJump && Input.GetButtonDown("Jump") && isGrounded) {
             Jump();
         }
         if (enableSprint)
@@ -100,16 +101,15 @@ public class PlrMovement : MonoBehaviour
         {
             if(Input.GetKeyDown(crouchKey) && !HoldToCrouch)
             {
-                Crouch();
+                isCrouched = !isCrouched;
             }
             if (Input.GetKeyDown(crouchKey) && HoldToCrouch)
             {
                 isCrouched = true;
-                Crouch();
             } else if(Input.GetKeyUp(crouchKey) && HoldToCrouch) {
-                isCrouched= false;
-                Crouch();
+                isCrouched = false;
             }
+            Crouch();
         }
         CheckGround();
     }
@@ -159,16 +159,43 @@ public class PlrMovement : MonoBehaviour
     {
         if(!isCrouched)
         {
+            if(Physics.SphereCast(transform.position, capsuleColl.radius, Vector3.up, out RaycastHit hit, 1f))
+            {
+                if (hit.transform.gameObject.isStatic || hit.transform.GetComponent<Rigidbody>() == null)
+                {
+                    return;
+                }
+            }
+            
             DOTween.To(() => capsuleColl.center, x => capsuleColl.center = x, originalCapsuleCenter, 0.2f);
             DOTween.To(() => capsuleColl.height, x => capsuleColl.height = x, 2f, 0.2f);
+
             DOTween.To(() => cameraPivot.transform.localPosition, x => cameraPivot.transform.localPosition = x, new Vector3(0, 0.9100001f, 0), 0.2f);
             DOTween.To(() => crouchModifier, x => crouchModifier = x, 0, 0.2f);
+            if (isGrounded)
+            {
+                CompensateDebounce = false;
+            }
+
         } else
         {
             DOTween.To(() => capsuleColl.center, x => capsuleColl.center = x, new Vector3(0,-0.5f,0), 0.1f);
-            DOTween.To(() => capsuleColl.height, x => capsuleColl.height = x, 1f, 0.1f);
-            DOTween.To(() => cameraPivot.transform.localPosition, x => cameraPivot.transform.localPosition = x, new Vector3(0, 0, 0), 0.1f);
-            DOTween.To(() => crouchModifier, x => crouchModifier = x, .5f, 0.1f);
+            DOTween.To(() => capsuleColl.height, x => capsuleColl.height = x, 1f, 0.4f);
+            StartCoroutine(CompensateCrouch(true));
+            //DOTween.To(() => cameraPivot.transform.localPosition, x => cameraPivot.transform.localPosition = x, new Vector3(0, 0, 0), 0.4f);
+            DOTween.To(() => crouchModifier, x => crouchModifier = x, .5f, 0.4f);
         }
+    }
+
+    IEnumerator CompensateCrouch(bool Toggle)
+    {
+        if (Toggle && !CompensateDebounce && !isGrounded)
+        {
+            CompensateDebounce = true;
+            Vector3 CurrentPos = transform.position;
+            Vector3 TargetPos = CurrentPos + Vector3.up * 1;
+            DOTween.To(() => CurrentPos, x => rb.MovePosition(x), TargetPos, .4f);
+        }
+        yield return null;
     }
 }
