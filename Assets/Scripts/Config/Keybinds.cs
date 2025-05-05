@@ -13,6 +13,13 @@ public class Keybinds : MonoBehaviour
     public KeyCode JumpKey = KeyCode.Space;
     public KeyCode SprintKey = KeyCode.LeftShift;
 
+    [Header("Other")]
+    public KeyCode MenuKey = KeyCode.Escape;
+
+    [Header("Signal Navigation")]
+    public KeyCode SelectUp = KeyCode.UpArrow;
+    public KeyCode SelectDown = KeyCode.DownArrow;
+
     [Header("Globally Used Bools")]
     public bool UsingAltInteraction;
 
@@ -23,12 +30,47 @@ public class Keybinds : MonoBehaviour
         saveFilePath = Path.Combine(Application.persistentDataPath, "keybinds.json");
         if (File.Exists(saveFilePath))
         {
-            LoadKeybinds();
+            try
+            {
+                string json = File.ReadAllText(saveFilePath);
+                KeybindsData data = JsonUtility.FromJson<KeybindsData>(json);
+
+                // Check if the loaded data matches the current structure
+                if (data != null && IsKeybindsDataValid(data))
+                {
+                    LoadKeybinds();
+                }
+                else
+                {
+                    Debug.LogWarning("Keybinds file is outdated or invalid. Creating a new one.");
+                    SaveKeybinds();
+                }
+            }
+            catch
+            {
+                Debug.LogError("Failed to load keybinds. Creating a new one.");
+                SaveKeybinds();
+            }
         }
         else
         {
-            SaveKeybinds(); //So it can be referenced in future sessions
+            SaveKeybinds(); // So it can be referenced in future sessions
         }
+    }
+
+    private bool IsKeybindsDataValid(KeybindsData data)
+    {
+        // Check if all required keys are present and valid
+        return data != null &&
+            data.InteractionKey != KeyCode.None &&
+           data.AltInteraction != KeyCode.None &&
+           data.PlaceKey != KeyCode.None &&
+           data.CrouchKey != KeyCode.None &&
+           data.JumpKey != KeyCode.None &&
+           data.SprintKey != KeyCode.None &&
+           data.MenuKey != KeyCode.None &&
+           data.SelectUp != KeyCode.None &&
+           data.SelectDown != KeyCode.None;
     }
 
     private void Update()
@@ -44,9 +86,14 @@ public class Keybinds : MonoBehaviour
         KeybindsData data = new()
         {
             InteractionKey = InteractionKey,
-            SprintKey = SprintKey,
             AltInteraction = AltInteraction,
-            PlaceKey = PlaceKey
+            PlaceKey = PlaceKey,
+            CrouchKey = CrouchKey,
+            JumpKey = JumpKey,
+            SprintKey = SprintKey,
+            MenuKey = MenuKey,
+            SelectUp = SelectUp,
+            SelectDown = SelectDown
         };
         string json = JsonUtility.ToJson(data, true);
         File.WriteAllText(saveFilePath, json);
@@ -61,17 +108,27 @@ public class Keybinds : MonoBehaviour
 
         // Apply the loaded keybinds
         InteractionKey = data.InteractionKey;
-        SprintKey = data.SprintKey;
         AltInteraction = data.AltInteraction;
         PlaceKey = data.PlaceKey;
+        CrouchKey = data.CrouchKey;
+        JumpKey = data.JumpKey;
+        SprintKey = data.SprintKey;
+        MenuKey = data.MenuKey;
+        SelectUp = data.SelectUp;
+        SelectDown = data.SelectDown;
     }
 
     [System.Serializable]
     private class KeybindsData
     {
         public KeyCode InteractionKey;
-        public KeyCode SprintKey;
         public KeyCode AltInteraction;
         public KeyCode PlaceKey;
+        public KeyCode CrouchKey;
+        public KeyCode JumpKey;
+        public KeyCode SprintKey;
+        public KeyCode MenuKey;
+        public KeyCode SelectUp;
+        public KeyCode SelectDown;
     }
 }

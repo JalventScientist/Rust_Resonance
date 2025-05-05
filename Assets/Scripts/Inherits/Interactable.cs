@@ -88,6 +88,7 @@ public class Interactable : MonoBehaviour
     public void ForcestopInteraction()
     {
         ForcedStop = true;
+        Debounce = false;
     }
 
     public virtual void Interact()

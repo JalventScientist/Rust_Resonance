@@ -24,7 +24,6 @@ public class InteractionConnect : MonoBehaviour
     {
         if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, Range))
         {
-            print(hit.collider.name);
             if (hit.collider.tag == "heldInteractable" || hit.collider.tag == "Interactable")
             {
                 if (hit.collider.GetComponent<Interactable>() != null)

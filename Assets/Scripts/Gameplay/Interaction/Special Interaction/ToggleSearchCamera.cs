@@ -4,15 +4,14 @@ using UnityEngine.Events;
 
 public class ToggleSearchCamera : Interactable
 {
-    [Header("UNIQUE INTERACTIONS")]
-    public UnityEvent OnEndInteract;
-
     public override void Update()
     {
         if (Selected)
         {
+            print(Debounce);
             if (!isInteracting)
             {
+                
                 if (Input.GetKeyDown(keybinds.InteractionKey) && !Debounce)
                 {
                     Debounce = true;
@@ -20,14 +19,11 @@ public class ToggleSearchCamera : Interactable
                     Interact();
                 }
             }
-            else
-            {
                 if (Input.GetKeyUp(keybinds.InteractionKey))
                 {
                     Debounce = false;
                     isInteracting = false;
                 }
-            }
 
         }
         if (!keybinds)

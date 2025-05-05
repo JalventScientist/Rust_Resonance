@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using DG.Tweening;
+using UnityEngine.Events;
 
 public class dishController : MonoBehaviour
 {
@@ -17,10 +18,21 @@ public class dishController : MonoBehaviour
     [SerializeField] GameObject ScanEffect;
     Transform scanTransform;
 
+    [Header("Interaction Listeners")]
+    [SerializeField] UnityEvent OnExit;
+
+    [SerializeField]
+    [Tooltip("The game uses the player camera to get a proper view of the screen")]
+    Transform PlayerCamera;
+    [SerializeField] Transform TargetCamPos;
+    Transform Plr;
+
+    Vector3 OGPos;
+    Quaternion OGRot;
 
 
     //Dish angles
-    
+
     Vector2 maxAzimuth = new Vector2(0,360);
     Vector2 maxElevation = new Vector2(-90, 90);
 
@@ -37,10 +49,14 @@ public class dishController : MonoBehaviour
     public float azimuthSpeed = 1.0f;
     public float elevationSpeed = 1.0f;
 
+    
+
     private void Start()
     {
+        PlayerCamera = GameObject.Find("CameraHolder").transform;
         keybinds = FindFirstObjectByType<Keybinds>();
         scanTransform = ScanEffect.transform;
+        Plr = GameObject.FindWithTag("Player").transform;
     }
 
     private void Update()
@@ -54,6 +70,14 @@ public class dishController : MonoBehaviour
 
             AzEl.x += PlrInput.x * azimuthSpeed * Time.deltaTime;
             AzEl.y += -PlrInput.y * elevationSpeed * Time.deltaTime;
+            PlayerCamera.DOMove(TargetCamPos.position, 0.3f);
+            PlayerCamera.DORotate(TargetCamPos.rotation.eulerAngles, 0.3f);
+            if (Input.GetKeyDown(keybinds.MenuKey))
+            {
+                TriggerActivity(false);
+                OnExit.Invoke();
+                
+            }
         }
         AzEl.x = Mathf.Clamp(AzEl.x, maxAzimuth.x, maxAzimuth.y);
         AzEl.y = Mathf.Clamp(AzEl.y, maxElevation.x, maxElevation.y);
@@ -61,6 +85,37 @@ public class dishController : MonoBehaviour
         elevationText.text = AzEl.y.ToString("F2") + "°";
 
         spaceViewer.localRotation = Quaternion.Euler(AzEl.y / 1.2f, AzEl.x, 0);
+
+    }
+
+    public void TriggerActivity(bool Toggle)
+    {
+        if (Toggle)
+        {
+            Active = true;
+            PlayerCamera.parent = null;
+            OGRot = PlayerCamera.localRotation;
+            OGPos = PlayerCamera.localPosition;
+            
+
+            PlayerCamera.gameObject.GetComponent<CursorLocker>().SetOrientation(Orientation.Locked);
+
+        } else
+        {
+            Active = false;
+            PlayerCamera.parent = Plr;
+            PlayerCamera.localRotation = OGRot;
+            PlayerCamera.localPosition = OGPos;
+            
+            PlayerCamera.gameObject.GetComponent<CursorLocker>().SetOrientation(Orientation.Locked);
+
+
+        }
+    }
+
+    void CreateSignalIndicator()
+    {
+
     }
 
     IEnumerator Scan()

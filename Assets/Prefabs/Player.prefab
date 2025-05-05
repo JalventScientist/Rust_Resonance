@@ -276,7 +276,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 254743811074418284}
-  - component: {fileID: 6834252804708561890}
+  - component: {fileID: 3318823688885076624}
+  - component: {fileID: 2082982131775140353}
+  - component: {fileID: 3279599764780768446}
   m_Layer: 8
   m_Name: Camera holder
   m_TagString: Untagged
@@ -300,7 +302,7 @@ Transform:
   - {fileID: 1193457042283910397}
   m_Father: {fileID: 7399904013870734264}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6834252804708561890
+--- !u!114 &3318823688885076624
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -309,19 +311,45 @@ MonoBehaviour:
   m_GameObject: {fileID: 3711605202350958067}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 604093a680e6d5a488206647cc35be23, type: 3}
+  m_Script: {fileID: 11500000, guid: bbc5b7fe33588b74fa07d0f904539a34, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bodyTransform: {fileID: 7399904013870734264}
-  sensitivityMultiplier: 1
-  horizontalSensitivity: 1
-  verticalSensitivity: 1
-  minYRotation: -90
-  maxYRotation: 90
-  punchDamping: 9
-  punchSpringConstant: 65
-  punchAngle: {x: 0, y: 0}
-  punchAngleVel: {x: 0, y: 0}
+  Range: 2
+  HoldSelection: 0
+--- !u!114 &2082982131775140353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3711605202350958067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16da3ac3f7e6ef14a9ab95ff8a2668d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rotationRange: {x: 89, y: 89}
+  rotationSpeed: 500
+  dampingTime: 0.2
+  InfiniteX: 0
+  InfiniteY: 1
+  Camera: {fileID: 254743811074418284}
+  Body: {fileID: 7399904013870734264}
+  Locked: 0
+  Test: {fileID: 0}
+--- !u!114 &3279599764780768446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3711605202350958067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8380aab4db2f3a449799b68e73af70a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  orientation: 1
 --- !u!1 &3978921919113216509
 GameObject:
   m_ObjectHideFlags: 0
@@ -485,7 +513,7 @@ MonoBehaviour:
     sprintSpeed: 8.11
     acceleration: 17.3
     deceleration: 12.28
-    crouchSpeed: 3
+    crouchSpeed: 1.5
     crouchAcceleration: 13.41
     crouchDeceleration: 4
     crouchFriction: 3

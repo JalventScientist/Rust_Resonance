@@ -21,9 +21,16 @@ public class CameraLook : MonoBehaviour
     bool HoldingRight;
     public bool Locked = false;
 
+    [SerializeField] GameObject Test;
+
     private void Start()
     {
         originalRotation = transform.localRotation;
+    }
+
+    public void SetLock(bool Toggle)
+    {
+        Locked = Toggle;
     }
 
     private void Awake()
@@ -43,8 +50,11 @@ public class CameraLook : MonoBehaviour
             float inputY = Input.GetAxis("Mouse Y");
 
             // Use Time.deltaTime to make rotation frame rate independent  
-            targetAngles.y += inputH * rotationSpeed * Time.deltaTime;
-            targetAngles.x += inputY * rotationSpeed * Time.deltaTime;
+            if (!Locked)
+            {
+                targetAngles.y += inputH * rotationSpeed * Time.deltaTime;
+                targetAngles.x += inputY * rotationSpeed * Time.deltaTime;
+            }
 
             // Clamp values to allowed range  
             if (!InfiniteY)
