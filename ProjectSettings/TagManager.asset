@@ -11,7 +11,7 @@ TagManager:
   - prop
   - heldInteractable
   - Interactable
-  - Interactible
+  - SignalList
   layers:
   - Default
   - TransparentFX

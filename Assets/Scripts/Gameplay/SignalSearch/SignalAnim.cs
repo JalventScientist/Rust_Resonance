@@ -19,8 +19,10 @@ public class SignalAnim : MonoBehaviour
 
     public Vector2 AzElData;
     [Header("Result Components")]
-    [SerializeField] Transform IndicationData;
+
+    [SerializeField] Transform ResultMain;
     [SerializeField] TMP_Text QualityText;
+    [SerializeField] TMP_Text InterferenceText;
 
     Image SelectionImage;
     [SerializeField] TMP_Text SelectionText;
@@ -31,13 +33,79 @@ public class SignalAnim : MonoBehaviour
         SelectionText.color = toggle ? new Color(0, 0, 0) : new Color(1,1,1);
     }
 
+    private void OnDestroy()
+    {
+        foreach (Transform child in ResultMain)
+        {
+            if(child.name != "LostSignalText")
+            {
+                child.gameObject.SetActive(false);
+            } else
+            {
+                child.gameObject.SetActive(true);
+            }
+        }
+    }
+
     void CreateSignalID()
     {
+        int SignalType = Random.Range(0, 5);
+        if (SignalType <= 2)
+        {
+            SignalID = signalIndex.SignalList[Random.Range(0, signalIndex.SignalList.Count)].id;
+        }
+        else
+        {
+            SignalID = signalIndex.EventSignalList[Random.Range(0, signalIndex.EventSignalList.Count)].id;
+        }
+        GetSignalData();
+    }
 
+    string GetQualityText(SignalQualities level)
+    {
+        switch(level)
+        {
+            case SignalQualities.Low:
+                return "LO";
+            case SignalQualities.Medium:
+                return "MED";
+            case SignalQualities.High:
+                return "HI";
+            default:
+                return "UNK";
+        }
     }
 
     void GetSignalData()
     {
+        var Signal = default(object);
+        var EventSignal = default(object);
+        string[] signalIdentifier = SignalID.Split('_');
+        if (signalIdentifier[0].ToLower() == "e") // Normal Signal
+        {
+            EventSignal = signalIndex.EventSignalList.Find(signal => signal.id == SignalID);
+        } else
+        {
+            Signal = signalIndex.SignalList.Find(signal => signal.id == SignalID);
+        }
+        if (Signal != null)
+        {
+            Strength = ((SignalIndex.NormalSignalData)Signal).Strength;
+            QualityText.text = ((SignalIndex.NormalSignalData)Signal).Quality.ToString();
+            InterferenceText.text = ((SignalIndex.NormalSignalData)Signal).Interference.ToString();
+        }
+        else if (EventSignal != null)
+        {
+            Strength = ((SignalIndex.EventSignal)EventSignal).Strength;
+            QualityText.text = GetQualityText(((SignalIndex.EventSignal)EventSignal).Quality);
+            InterferenceText.text = ((SignalIndex.EventSignal)Signal).Interference.ToString();
+        }
+    }
+
+    public void DisplaySignal()
+    {
+        Transform ListObject = GameObject.FindWithTag("SignalList").transform;
+        ResultMain.SetParent(ListObject);
 
     }
 
@@ -47,6 +115,8 @@ public class SignalAnim : MonoBehaviour
         StartCoroutine(animate());
         signalIndex = Resources.Load<SignalIndex>("SignalIndex");
         SelectionImage = SelectionText.transform.parent.GetComponent<Image>();
+
+        CreateSignalID();
     }
     IEnumerator animate()
     {

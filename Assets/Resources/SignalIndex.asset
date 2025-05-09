@@ -12,3 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba642162d7ac8dd47a0c244c5ac6b998, type: 3}
   m_Name: SignalIndex
   m_EditorClassIdentifier: 
+  SignalList:
+  - id: n_fuckyou
+    Strength: 5
+    SignalTexture: {fileID: 21300000, guid: 12c58a6281269e54a89a3878423aa9d3, type: 3}
+    Quality: 1
+    Interference: 2
+    SignalAudio: {fileID: 8300000, guid: 9ab3307edef77574da0d73eaee881305, type: 3}
+    OnlyDisplayRaw: 0
+  EventSignalList:
+  - id: e_fuckyou
+    Strength: 5
+    SignalTexture: {fileID: 21300000, guid: 12c58a6281269e54a89a3878423aa9d3, type: 3}
+    Quality: 1
+    Interference: 2
+    SignalAudio: {fileID: 8300000, guid: 9ab3307edef77574da0d73eaee881305, type: 3}
+    OnlyDisplayRaw: 0
+    EventTrigger: {fileID: 0}
+    TriggerType: 0
+  ForcedEventSignalList: []

@@ -48,6 +48,7 @@ public class dishController : MonoBehaviour
     [Header("Upgradable")]
     public float azimuthSpeed = 1.0f;
     public float elevationSpeed = 1.0f;
+    public float ScanSpeed = 1.0f;
 
     
 
@@ -75,8 +76,11 @@ public class dishController : MonoBehaviour
             if (Input.GetKeyDown(keybinds.MenuKey))
             {
                 TriggerActivity(false);
-                OnExit.Invoke();
-                
+                OnExit.Invoke();   
+            }
+            if (Input.GetKeyDown(keybinds.JumpKey) && !Scanning)
+            {
+                StartCoroutine(Scan());
             }
         }
         AzEl.x = Mathf.Clamp(AzEl.x, maxAzimuth.x, maxAzimuth.y);
@@ -121,7 +125,11 @@ public class dishController : MonoBehaviour
     IEnumerator Scan()
     {
         Scanning = true;
-
+        ScanEffect.SetActive(true);
+        scanTransform.DOLocalMoveY(0.37f, 1.2f * ScanSpeed);
+        yield return new WaitForSeconds(1.2f * ScanSpeed);
+        scanTransform.DOLocalMoveY(-0.37f, 1.2f * ScanSpeed);
+        yield return new WaitForSeconds(1.2f * ScanSpeed + .3f); //to account for trail delay
         Scanning = false;
         yield return null;
     }
