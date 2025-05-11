@@ -119,7 +119,8 @@ public class dishController : MonoBehaviour
 
     void CreateSignalIndicator()
     {
-
+        Vector2 AzMargin = new Vector2(AzEl.x - 10, AzEl.x + 10);
+        Vector2 ElMargin = new Vector2(AzEl.y - 10, AzEl.y + 10);
     }
 
     IEnumerator Scan()
