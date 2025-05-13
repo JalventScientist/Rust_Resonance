@@ -8,7 +8,6 @@ public class ToggleSearchCamera : Interactable
     {
         if (Selected)
         {
-            print(Debounce);
             if (!isInteracting)
             {
                 

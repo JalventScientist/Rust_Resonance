@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using DG.Tweening;
 using UnityEngine.Events;
+using System.Collections.Generic;
 
 public class dishController : MonoBehaviour
 {
@@ -26,10 +27,12 @@ public class dishController : MonoBehaviour
     Transform PlayerCamera;
     [SerializeField] Transform TargetCamPos;
     Transform Plr;
+    [SerializeField] Transform SignalRoot;
 
     Vector3 OGPos;
     Quaternion OGRot;
 
+    List<SignalAnim> SelectedSignals = new List<SignalAnim>(); //Signals that have been scanned
 
     //Dish angles
 
@@ -121,16 +124,28 @@ public class dishController : MonoBehaviour
     {
         Vector2 AzMargin = new Vector2(AzEl.x - 10, AzEl.x + 10);
         Vector2 ElMargin = new Vector2(AzEl.y - 10, AzEl.y + 10);
+        foreach (Transform root in SignalRoot)
+        {
+            SignalAnim signal = root.GetChild(0).GetComponent<SignalAnim>();
+            if (signal != null &&
+                signal.AzElData.x >= AzMargin.x && signal.AzElData.x <= AzMargin.y && //Match Azimuth
+                signal.AzElData.y >= ElMargin.x && signal.AzElData.y <= ElMargin.y) //Match Elevation
+            {
+                SelectedSignals.Add(signal);
+                signal.DisplaySignal();
+            }
+        }
     }
 
     IEnumerator Scan()
     {
         Scanning = true;
         ScanEffect.SetActive(true);
-        scanTransform.DOLocalMoveY(0.37f, 1.2f * ScanSpeed);
+        scanTransform.DOLocalMoveY(0.37f, 1.2f * ScanSpeed).SetEase(Ease.Linear);
         yield return new WaitForSeconds(1.2f * ScanSpeed);
-        scanTransform.DOLocalMoveY(-0.37f, 1.2f * ScanSpeed);
+        scanTransform.DOLocalMoveY(-0.37f, 1.2f * ScanSpeed).SetEase(Ease.Linear);
         yield return new WaitForSeconds(1.2f * ScanSpeed + .3f); //to account for trail delay
+        CreateSignalIndicator();
         Scanning = false;
         yield return null;
     }

@@ -20,12 +20,23 @@ public class SignalAnim : MonoBehaviour
     public Vector2 AzElData;
     [Header("Result Components")]
 
+    public bool HitScanner = false; //Indicates if the signal was scanned by the scanner
+
     [SerializeField] Transform ResultMain;
     [SerializeField] TMP_Text QualityText;
     [SerializeField] TMP_Text InterferenceText;
 
     Image SelectionImage;
     [SerializeField] TMP_Text SelectionText;
+
+    private void Start()
+    {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        StartCoroutine(animate());
+        signalIndex = Resources.Load<SignalIndex>("SignalIndex");
+        SelectionImage = SelectionText.transform.parent.GetComponent<Image>();
+        CreateSignalID();
+    }
 
     public void ConsiderSelect(bool toggle) //Indicates if selected on the second Screen
     {
@@ -91,14 +102,14 @@ public class SignalAnim : MonoBehaviour
         if (Signal != null)
         {
             Strength = ((SignalIndex.NormalSignalData)Signal).Strength;
-            QualityText.text = ((SignalIndex.NormalSignalData)Signal).Quality.ToString();
-            InterferenceText.text = ((SignalIndex.NormalSignalData)Signal).Interference.ToString();
+            QualityText.text = GetQualityText(((SignalIndex.NormalSignalData)Signal).Quality);
+            InterferenceText.text = GetQualityText(((SignalIndex.NormalSignalData)Signal).Interference);
         }
         else if (EventSignal != null)
         {
             Strength = ((SignalIndex.EventSignal)EventSignal).Strength;
             QualityText.text = GetQualityText(((SignalIndex.EventSignal)EventSignal).Quality);
-            InterferenceText.text = ((SignalIndex.EventSignal)Signal).Interference.ToString();
+            InterferenceText.text = GetQualityText(((SignalIndex.EventSignal)EventSignal).Interference);
         }
     }
 
@@ -106,18 +117,13 @@ public class SignalAnim : MonoBehaviour
     {
         Transform ListObject = GameObject.FindWithTag("SignalList").transform;
         ResultMain.SetParent(ListObject);
+        spriteRenderer.enabled = true;
+        ResultMain.localPosition = new Vector3(ResultMain.localPosition.x, ResultMain.localPosition.y, 0);
+        ResultMain.localRotation = Quaternion.Euler(0, 0, 0);
 
     }
 
-    private void Start()
-    {
-        spriteRenderer = GetComponent<SpriteRenderer>();
-        StartCoroutine(animate());
-        signalIndex = Resources.Load<SignalIndex>("SignalIndex");
-        SelectionImage = SelectionText.transform.parent.GetComponent<Image>();
 
-        CreateSignalID();
-    }
     IEnumerator animate()
     {
         while (true)
