@@ -34,6 +34,9 @@ public class dishController : MonoBehaviour
 
     List<SignalAnim> SelectedSignals = new List<SignalAnim>(); //Signals that have been scanned
 
+    //Signal List
+    int SignalIndex = 0;
+
     //Dish angles
 
     Vector2 maxAzimuth = new Vector2(0,360);
@@ -43,7 +46,11 @@ public class dishController : MonoBehaviour
 
     Vector2 AzEl = new Vector2(0, 0); //Azimuth, Elevation
 
+    bool Debounce = false;
     public bool Active = false;
+    bool ListControllable = false;
+    bool ListDebounce = false;
+    
 
     bool Scanning = false;
 
@@ -81,10 +88,21 @@ public class dishController : MonoBehaviour
                 TriggerActivity(false);
                 OnExit.Invoke();   
             }
-            if (Input.GetKeyDown(keybinds.JumpKey) && !Scanning)
+            if (Input.GetKeyDown(keybinds.JumpKey) && !Scanning && !Debounce)
             {
+                Debounce = true;
                 StartCoroutine(Scan());
+            } else if (Input.GetKeyUp(keybinds.JumpKey))
+            {
+                Debounce = false;
             }
+
+
+            if(SelectedSignals.Count > 1 && !Scanning)
+            {
+                ListInput();
+            }
+
         }
         AzEl.x = Mathf.Clamp(AzEl.x, maxAzimuth.x, maxAzimuth.y);
         AzEl.y = Mathf.Clamp(AzEl.y, maxElevation.x, maxElevation.y);
@@ -92,6 +110,34 @@ public class dishController : MonoBehaviour
         elevationText.text = AzEl.y.ToString("F2") + "°";
 
         spaceViewer.localRotation = Quaternion.Euler(AzEl.y / 1.2f, AzEl.x, 0);
+        SignalIndex = Mathf.Clamp(SignalIndex, 0, SignalRoot.childCount - 1); //Clamp the signal index to the amount of signals in the list
+    }
+
+    void ListInput()
+    {
+        if(Input.GetKeyDown(KeyCode.DownArrow) && !ListDebounce)
+        {
+            ListDebounce = true;
+            SelectSignal(false);
+        }
+        else if (Input.GetKeyDown(KeyCode.UpArrow) && !ListDebounce)
+        {
+            ListDebounce = true;
+            SelectSignal(true);
+        }
+        if (Input.GetKeyUp(KeyCode.DownArrow) && Input.GetKeyUp(KeyCode.UpArrow))
+        {
+            ListDebounce = false;
+        }
+    }
+
+    void ConfirmSignal()
+    {
+
+    }
+
+    void SelectSignal(bool Direction) //true = up, false = down
+    {
 
     }
 
@@ -103,8 +149,6 @@ public class dishController : MonoBehaviour
             PlayerCamera.parent = null;
             OGRot = PlayerCamera.localRotation;
             OGPos = PlayerCamera.localPosition;
-            
-
             PlayerCamera.gameObject.GetComponent<CursorLocker>().SetOrientation(Orientation.Locked);
 
         } else
@@ -135,6 +179,17 @@ public class dishController : MonoBehaviour
                 signal.DisplaySignal();
             }
         }
+        SetupListControl();
+    }
+
+    void SetupListControl()
+    {
+        SignalIndex = 0;
+        foreach (SignalAnim signal in SelectedSignals)
+        {
+            signal.ConsiderSelect(false);
+        }
+        SelectedSignals[SignalIndex].ConsiderSelect(true);
     }
 
     IEnumerator Scan()

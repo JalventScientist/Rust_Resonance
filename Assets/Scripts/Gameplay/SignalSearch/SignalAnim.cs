@@ -29,6 +29,8 @@ public class SignalAnim : MonoBehaviour
     Image SelectionImage;
     [SerializeField] TMP_Text SelectionText;
 
+    WaitForSeconds FrameTime = new WaitForSeconds(0.75f);
+
     private void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -36,12 +38,14 @@ public class SignalAnim : MonoBehaviour
         signalIndex = Resources.Load<SignalIndex>("SignalIndex");
         SelectionImage = SelectionText.transform.parent.GetComponent<Image>();
         CreateSignalID();
+        transform.parent.rotation = Quaternion.Euler(AzElData.y / 1.2f, AzElData.x, 0);
     }
 
     public void ConsiderSelect(bool toggle) //Indicates if selected on the second Screen
     {
         SelectionImage.color = toggle ? new Color(1, 1, 1, 1f) : new Color(1, 1, 1, 0.0f);
         SelectionText.color = toggle ? new Color(0, 0, 0) : new Color(1,1,1);
+        spriteRenderer.color = toggle ? new Color(1, 1, 1, 1f) : new Color(1, 1, 1, .5f);
     }
 
     private void OnDestroy()
@@ -128,10 +132,10 @@ public class SignalAnim : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitForSeconds(0.75f);
+            yield return FrameTime;
             float TargetScale = 0.05f + ((float)Strength / 16);
             spriteRenderer.size = new Vector2(TargetScale, TargetScale);
-            yield return new WaitForSeconds(0.75f);
+            yield return FrameTime;
             float TargetScale2 = 0.01f + ((float)Strength / 16);
             spriteRenderer.size = new Vector2(TargetScale2, TargetScale2);
         }
