@@ -12,6 +12,7 @@ TagManager:
   - heldInteractable
   - Interactable
   - SignalList
+  - IndicatorList
   layers:
   - Default
   - TransparentFX

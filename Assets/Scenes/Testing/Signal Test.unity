@@ -5074,7 +5074,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   SignalID: 
   Strength: 3
-  AzElData: {x: 0, y: 0}
+  AzElData: {x: 0, y: 1.82}
   HitScanner: 0
   ResultMain: {fileID: 1726368429}
   QualityText: {fileID: 969359420}
@@ -5221,7 +5221,7 @@ GameObject:
   - component: {fileID: 1967926097}
   m_Layer: 27
   m_Name: TheScaryCollection
-  m_TagString: Untagged
+  m_TagString: IndicatorList
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

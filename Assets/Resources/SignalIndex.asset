@@ -20,9 +20,32 @@ MonoBehaviour:
     Interference: 2
     SignalAudio: {fileID: 8300000, guid: 9ab3307edef77574da0d73eaee881305, type: 3}
     OnlyDisplayRaw: 0
+  - id: n_kys
+    Strength: 3
+    SignalTexture: {fileID: 21300000, guid: 12c58a6281269e54a89a3878423aa9d3, type: 3}
+    Quality: 1
+    Interference: 2
+    SignalAudio: {fileID: 8300000, guid: 9ab3307edef77574da0d73eaee881305, type: 3}
+    OnlyDisplayRaw: 0
+  - id: n_wtf
+    Strength: 2
+    SignalTexture: {fileID: 21300000, guid: 12c58a6281269e54a89a3878423aa9d3, type: 3}
+    Quality: 1
+    Interference: 2
+    SignalAudio: {fileID: 8300000, guid: 9ab3307edef77574da0d73eaee881305, type: 3}
+    OnlyDisplayRaw: 0
   EventSignalList:
   - id: e_fuckyou
-    Strength: 5
+    Strength: 3
+    SignalTexture: {fileID: 21300000, guid: 12c58a6281269e54a89a3878423aa9d3, type: 3}
+    Quality: 1
+    Interference: 2
+    SignalAudio: {fileID: 8300000, guid: 9ab3307edef77574da0d73eaee881305, type: 3}
+    OnlyDisplayRaw: 0
+    EventTrigger: {fileID: 0}
+    TriggerType: 0
+  - id: e_kanker
+    Strength: 6
     SignalTexture: {fileID: 21300000, guid: 12c58a6281269e54a89a3878423aa9d3, type: 3}
     Quality: 1
     Interference: 2

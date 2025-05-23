@@ -38,14 +38,15 @@ public class SignalAnim : MonoBehaviour
         signalIndex = Resources.Load<SignalIndex>("SignalIndex");
         SelectionImage = SelectionText.transform.parent.GetComponent<Image>();
         CreateSignalID();
-        transform.parent.rotation = Quaternion.Euler(AzElData.y / 1.2f, AzElData.x, 0);
+        transform.parent.localRotation = Quaternion.Euler(0, AzElData.x, AzElData.y / 1.2f);
+        Destroy(gameObject, 30f); // Destroy the signal after 30 seconds
     }
 
     public void ConsiderSelect(bool toggle) //Indicates if selected on the second Screen
     {
         SelectionImage.color = toggle ? new Color(1, 1, 1, 1f) : new Color(1, 1, 1, 0.0f);
         SelectionText.color = toggle ? new Color(0, 0, 0) : new Color(1,1,1);
-        spriteRenderer.color = toggle ? new Color(1, 1, 1, 1f) : new Color(1, 1, 1, .5f);
+        spriteRenderer.color = toggle ? new Color(1, 1, 1, 1f) : new Color(1, 1, 1, .25f);
     }
 
     private void OnDestroy()

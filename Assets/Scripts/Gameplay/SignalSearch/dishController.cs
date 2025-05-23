@@ -68,6 +68,7 @@ public class dishController : MonoBehaviour
         keybinds = FindFirstObjectByType<Keybinds>();
         scanTransform = ScanEffect.transform;
         Plr = GameObject.FindWithTag("Player").transform;
+        ScanEffect.SetActive(false);
     }
 
     private void Update()
@@ -115,17 +116,18 @@ public class dishController : MonoBehaviour
 
     void ListInput()
     {
-        if(Input.GetKeyDown(KeyCode.DownArrow) && !ListDebounce)
+        //print(ListDebounce);
+        if(Input.GetKeyDown(keybinds.SelectDown) && !ListDebounce)
         {
             ListDebounce = true;
             SelectSignal(false);
         }
-        else if (Input.GetKeyDown(KeyCode.UpArrow) && !ListDebounce)
+        if (Input.GetKeyDown(keybinds.SelectUp) && !ListDebounce)
         {
             ListDebounce = true;
             SelectSignal(true);
         }
-        if (Input.GetKeyUp(KeyCode.DownArrow) && Input.GetKeyUp(KeyCode.UpArrow))
+        if (Input.GetKeyUp(keybinds.SelectDown) || Input.GetKeyUp(keybinds.SelectUp) && ListDebounce)
         {
             ListDebounce = false;
         }
@@ -138,7 +140,14 @@ public class dishController : MonoBehaviour
 
     void SelectSignal(bool Direction) //true = up, false = down
     {
-
+        print("direction: " + Direction);
+        SelectedSignals[SignalIndex].ConsiderSelect(false); //Unselect the current signal
+        SignalIndex = Direction ? SignalIndex + 1 : SignalIndex - 1;
+        if (SignalIndex >= SelectedSignals.Count)
+            SignalIndex = 0;
+        else if (SignalIndex < 0)
+            SignalIndex = SelectedSignals.Count - 1;
+        SelectedSignals[SignalIndex].ConsiderSelect(true); //Select the new signal
     }
 
     public void TriggerActivity(bool Toggle)
@@ -164,8 +173,17 @@ public class dishController : MonoBehaviour
         }
     }
 
+    void ClearSignalIndex()
+    {
+        foreach(SignalAnim signal in SelectedSignals)
+        {
+            signal.ConsiderSelect(false);
+        }
+        SelectedSignals.Clear();
+    }
     void CreateSignalIndicator()
     {
+        ClearSignalIndex();
         Vector2 AzMargin = new Vector2(AzEl.x - 10, AzEl.x + 10);
         Vector2 ElMargin = new Vector2(AzEl.y - 10, AzEl.y + 10);
         foreach (Transform root in SignalRoot)
@@ -179,7 +197,10 @@ public class dishController : MonoBehaviour
                 signal.DisplaySignal();
             }
         }
-        SetupListControl();
+        if(SelectedSignals.Count > 0)
+        {
+            SetupListControl();
+        }
     }
 
     void SetupListControl()
@@ -197,9 +218,11 @@ public class dishController : MonoBehaviour
         Scanning = true;
         ScanEffect.SetActive(true);
         scanTransform.DOLocalMoveY(0.37f, 1.2f * ScanSpeed).SetEase(Ease.Linear);
-        yield return new WaitForSeconds(1.2f * ScanSpeed);
+        yield return new WaitForSeconds(1.2f * ScanSpeed + .3f);
+        ScanEffect.GetComponent<TrailRenderer>().Clear();
         scanTransform.DOLocalMoveY(-0.37f, 1.2f * ScanSpeed).SetEase(Ease.Linear);
         yield return new WaitForSeconds(1.2f * ScanSpeed + .3f); //to account for trail delay
+        ScanEffect.SetActive(false);
         CreateSignalIndicator();
         Scanning = false;
         yield return null;
