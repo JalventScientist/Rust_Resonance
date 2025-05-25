@@ -60,6 +60,8 @@ public class dishController : MonoBehaviour
     public float elevationSpeed = 1.0f;
     public float ScanSpeed = 1.0f;
 
+    public int pullStrength = 5; //Any signal with a strength lower than this won't be pulled by the scanner
+
     
 
     private void Start()
@@ -177,7 +179,7 @@ public class dishController : MonoBehaviour
     {
         foreach(SignalAnim signal in SelectedSignals)
         {
-            signal.ConsiderSelect(false);
+            signal.DisplaySignal(false);
         }
         SelectedSignals.Clear();
     }
@@ -186,12 +188,49 @@ public class dishController : MonoBehaviour
         ClearSignalIndex();
         Vector2 AzMargin = new Vector2(AzEl.x - 10, AzEl.x + 10);
         Vector2 ElMargin = new Vector2(AzEl.y - 10, AzEl.y + 10);
-        foreach (Transform root in SignalRoot)
+        Vector2 ExtraAz;
+        bool ExtraAzSet = false;
+        bool OverFlowFront = false;
+        float dif;
+        if (AzEl.x - 10 < 0)
         {
+            dif = Mathf.Abs(AzEl.x - 10);
+            ExtraAz = new Vector2(360 - dif, 360);
+            ExtraAzSet = true;
+            OverFlowFront = false;
+        }
+        else if (AzEl.x + 10 > 360)
+        {
+            dif = Mathf.Abs(AzEl.x + 10 - 360);
+            ExtraAz = new Vector2(0, dif);
+            ExtraAzSet = true;
+            OverFlowFront = true;
+        }
+        else
+        {
+            ExtraAz = new Vector2(0, 0); //No extra azimuth margin needed
+        }
+        print(ExtraAzSet);
+        print(ExtraAz);
+            foreach (Transform root in SignalRoot)
+        {
+
             SignalAnim signal = root.GetChild(0).GetComponent<SignalAnim>();
-            if (signal != null &&
-                signal.AzElData.x >= AzMargin.x && signal.AzElData.x <= AzMargin.y && //Match Azimuth
-                signal.AzElData.y >= ElMargin.x && signal.AzElData.y <= ElMargin.y) //Match Elevation
+            if (ExtraAzSet)
+            {
+                print("Comparing signal: " + signal.AzElData + " with overflow: " + ExtraAz);
+            }
+            if ((signal != null && signal.AzElData.x >= AzMargin.x && signal.AzElData.x <= AzMargin.y && signal.AzElData.y >= ElMargin.x && signal.AzElData.y <= ElMargin.y))
+            {
+                SelectedSignals.Add(signal);
+                signal.DisplaySignal();
+            }
+            else if ((ExtraAzSet && OverFlowFront) && signal.AzElData.x >= ExtraAz.x && signal.AzElData.x <= ExtraAz.y && (signal.AzElData.y >= ElMargin.x && signal.AzElData.y <= ElMargin.y))// Azimuth goes above 360
+            {
+                SelectedSignals.Add(signal);
+                signal.DisplaySignal();
+            }
+            else if ((ExtraAzSet && OverFlowFront == false) && signal.AzElData.x >= ExtraAz.x && signal.AzElData.x <= ExtraAz.y && (signal.AzElData.y >= ElMargin.x && signal.AzElData.y <= ElMargin.y))//Azimuth goes below 0
             {
                 SelectedSignals.Add(signal);
                 signal.DisplaySignal();

@@ -1,5 +1,6 @@
 using System.Collections;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,6 +16,7 @@ public class SignalAnim : MonoBehaviour
     public string SignalID;
 
     SpriteRenderer spriteRenderer;
+    [SerializeField] SpriteRenderer LocationIndicator; //makes it easier to find the signal in space if its not scanned
     public int Strength = 1;
 
     public Vector2 AzElData;
@@ -39,13 +41,17 @@ public class SignalAnim : MonoBehaviour
         SelectionImage = SelectionText.transform.parent.GetComponent<Image>();
         CreateSignalID();
         transform.parent.localRotation = Quaternion.Euler(0, AzElData.x, AzElData.y / 1.2f);
-        Destroy(gameObject, 30f); // Destroy the signal after 30 seconds
+        Destroy(gameObject, 120f);
     }
 
     public void ConsiderSelect(bool toggle) //Indicates if selected on the second Screen
     {
         SelectionImage.color = toggle ? new Color(1, 1, 1, 1f) : new Color(1, 1, 1, 0.0f);
-        SelectionText.color = toggle ? new Color(0, 0, 0) : new Color(1,1,1);
+        SelectionText.color = toggle ? new Color(0, 0, 0) : new Color(1, 1, 1);
+        if (!spriteRenderer.IsUnityNull())
+        {
+            GetComponent<SpriteRenderer>().enabled = toggle; // Enable or disable the sprite renderer based on selection
+        }
         spriteRenderer.color = toggle ? new Color(1, 1, 1, 1f) : new Color(1, 1, 1, .25f);
     }
 
@@ -107,24 +113,35 @@ public class SignalAnim : MonoBehaviour
         if (Signal != null)
         {
             Strength = ((SignalIndex.NormalSignalData)Signal).Strength;
-            QualityText.text = GetQualityText(((SignalIndex.NormalSignalData)Signal).Quality);
-            InterferenceText.text = GetQualityText(((SignalIndex.NormalSignalData)Signal).Interference);
+            QualityText.text = GetQualityText(((SignalIndex.NormalSignalData)Signal).Quality) + " QUAL";
+            InterferenceText.text = GetQualityText(((SignalIndex.NormalSignalData)Signal).Interference) + " INTRF";
         }
         else if (EventSignal != null)
         {
             Strength = ((SignalIndex.EventSignal)EventSignal).Strength;
-            QualityText.text = GetQualityText(((SignalIndex.EventSignal)EventSignal).Quality);
-            InterferenceText.text = GetQualityText(((SignalIndex.EventSignal)EventSignal).Interference);
+            QualityText.text = GetQualityText(((SignalIndex.EventSignal)EventSignal).Quality) + " QUAL";
+            InterferenceText.text = GetQualityText(((SignalIndex.EventSignal)EventSignal).Interference) + " INTRF";
         }
     }
 
-    public void DisplaySignal()
+    public void DisplaySignal(bool toggle = true)
     {
-        Transform ListObject = GameObject.FindWithTag("SignalList").transform;
-        ResultMain.SetParent(ListObject);
-        spriteRenderer.enabled = true;
-        ResultMain.localPosition = new Vector3(ResultMain.localPosition.x, ResultMain.localPosition.y, 0);
-        ResultMain.localRotation = Quaternion.Euler(0, 0, 0);
+        if (toggle)
+        {
+            LocationIndicator.enabled = false;
+            Transform ListObject = GameObject.FindWithTag("SignalList").transform;
+            ResultMain.SetParent(ListObject);
+            spriteRenderer.enabled = true;
+            ResultMain.localPosition = new Vector3(ResultMain.localPosition.x, ResultMain.localPosition.y, 0);
+            ResultMain.localRotation = Quaternion.Euler(0, 0, 0);
+
+        } else
+        {
+            LocationIndicator.enabled = true;
+            ConsiderSelect(false);
+            ResultMain.SetParent(transform.parent);
+            spriteRenderer.enabled = false;
+        }
 
     }
 

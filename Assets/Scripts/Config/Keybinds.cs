@@ -15,6 +15,7 @@ public class Keybinds : MonoBehaviour
 
     [Header("Other")]
     public KeyCode MenuKey = KeyCode.Escape;
+    public KeyCode ZoomKey = KeyCode.B;
 
     [Header("Signal Navigation")]
     public KeyCode SelectUp = KeyCode.UpArrow;

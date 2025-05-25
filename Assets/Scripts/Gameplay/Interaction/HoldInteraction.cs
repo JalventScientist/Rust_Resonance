@@ -4,9 +4,9 @@ using UnityEngine;
 public class HoldInteraction : Interactable
 {
     public float value;
-    [SerializeField] float maxValue = 100;
-    [SerializeField] float minValue = 0;
-    [SerializeField] bool CappedValue = false;
+    public float maxValue = 100;
+    public float minValue = 0;
+    public bool CappedValue = false;
 
     [SerializeField] float increment = 1;
 
