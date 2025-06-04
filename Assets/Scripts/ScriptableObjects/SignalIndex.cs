@@ -28,6 +28,11 @@ public class SignalIndex : ScriptableObject
         public SignalQualities Interference;
         public AudioClip SignalAudio;
         public bool OnlyDisplayRaw;
+        [Header("Linked GameObject for on the signal")]
+        public GameObject Appearance;
+        public Vector3 AppearanceOffset;
+        public Vector3 AppearanceRot;
+        public Vector3 AppearanceScale;
     }
 
     [System.Serializable]

@@ -2,15 +2,11 @@ using UnityEngine;
 
 public class RotateSpace : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] Vector3 rotationAngles = new Vector3(0, 0, 0);
+    public float rotationSpeed = 10f;
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        
+        transform.Rotate(rotationAngles * rotationSpeed * Time.deltaTime);
     }
 }
