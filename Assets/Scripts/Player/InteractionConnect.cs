@@ -24,6 +24,16 @@ public class InteractionConnect : MonoBehaviour
     {
         if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, Range))
         {
+            // clear old one first if suddenly selecting a new one without interruption
+            if (interactable && interactable.gameObject != hit.collider.gameObject)
+            {
+                if (!interactable.isInteracting)
+                {
+                    interactable.Selected = false;
+                    interactable = null;
+                }
+            }
+
             if (hit.collider.tag == "heldInteractable" || hit.collider.tag == "Interactable")
             {
                 if (hit.collider.GetComponent<Interactable>() != null)

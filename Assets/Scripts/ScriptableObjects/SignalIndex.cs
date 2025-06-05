@@ -28,6 +28,7 @@ public class SignalIndex : ScriptableObject
         public SignalQualities Interference;
         public AudioClip SignalAudio;
         public bool OnlyDisplayRaw;
+        public float AudioSize = 1f; //Fake value, affects download and process 
         [Header("Linked GameObject for on the signal")]
         public GameObject Appearance;
         public Vector3 AppearanceOffset;
