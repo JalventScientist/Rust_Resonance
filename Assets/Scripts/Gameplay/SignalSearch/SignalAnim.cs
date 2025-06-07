@@ -33,6 +33,8 @@ public class SignalAnim : MonoBehaviour
 
     WaitForSeconds FrameTime = new WaitForSeconds(0.75f);
 
+    public bool LockedIn;
+
     private void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -65,6 +67,10 @@ public class SignalAnim : MonoBehaviour
             } else
             {
                 child.gameObject.SetActive(true);
+                if (LockedIn)
+                {
+                    ResultMain.Find("LostSignalText").GetComponent<TMP_Text>().text = "SENT TO DOWNLOAD";
+                }
             }
         }
     }

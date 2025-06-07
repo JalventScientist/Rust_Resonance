@@ -22,6 +22,8 @@ public class Interactable : MonoBehaviour
     [HideInInspector]
     public bool Debounce = false; //Only required by single Interaction
 
+    public string tooltip = "Interactable"; //What the game should read it as
+
     public virtual void Start()
     {
         keybinds = GameObject.FindWithTag("GlobalConfig").GetComponent<Keybinds>();

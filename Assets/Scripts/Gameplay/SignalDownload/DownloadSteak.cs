@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,9 +14,12 @@ public class DownloadSteak : MonoBehaviour
     SignalQualities Quality; //Quality of the signal, affects download speed
     SignalQualities Interference; //Interference of the signal, affects margins and download speed
 
+    [SerializeField] Transform SpaceView;
+
     TriggerHow TriggerType; //How the signal is triggered, affects when its event plays
     float Target = 1; //Target value for the signal, used for event signals
 
+    [Header("Polarity and Frequency")]
     //Polarity and Frequency Values
     public float P_Margin = 40; // How close the polarity must be before it starts increasing as percentage
     public float F_Margin = 100;
@@ -28,15 +32,17 @@ public class DownloadSteak : MonoBehaviour
     [SerializeField] float P_Increment;
     [SerializeField] float P_Current = 0;
     [SerializeField] float P_Accuracy = 0f; //Percentage
-    [SerializeField] bool PolarityEnabled = true;
+    public bool PolarityEnabled = true;
 
     [SerializeField] float F_Target = 0;
     [SerializeField] float F_Increment;
     [SerializeField] float F_Current = 0;
     [SerializeField] float F_Accuracy = 0f; //Percentage
-    [SerializeField] bool FrequencyEnabled = true;
+    public bool FrequencyEnabled = true;
 
     [SerializeField] bool IsDownloading = false;
+    bool SavingPossible = false;
+    bool NewDownloadAvailable = true;
 
     public float DownloadSpeed;
     float DownloadProgress = 0f;
@@ -48,7 +54,21 @@ public class DownloadSteak : MonoBehaviour
     [SerializeField] Image FrequencyBar;
     [SerializeField] Image DownloadBar;
 
+    [Header("Temporary")]
+    [SerializeField] TMP_Text polarityActivity;
+    [SerializeField] TMP_Text frequencyActivity;
 
+
+    public void TogglePolarity()
+    {
+        PolarityEnabled = !PolarityEnabled;
+        polarityActivity.text = PolarityEnabled.ToString();
+    }
+    public void ToggleFrequency()
+    {
+        FrequencyEnabled = !FrequencyEnabled;
+        frequencyActivity.text = FrequencyEnabled.ToString();
+    }
 
     public void SetSignal(SignalIndex.NormalSignalData signal)
     {
@@ -68,12 +88,29 @@ public class DownloadSteak : MonoBehaviour
         bool isEvent = EventSignal != null;
         if (isEvent)
         {
-
+            Target = EventSignal.AudioSize;
+            Quality = EventSignal.Quality;
+            Interference = EventSignal.Interference;
+            TriggerType = EventSignal.TriggerType;
+        } else
+        {
+            Target = Default.AudioSize;
+            Quality = Default.Quality;
+            Interference = Default.Interference;
+            TriggerType = TriggerHow.OnPlayProcessed; //Defaulted to ondownload but doesnt trigger
         }
+        GenerateSpaceView(isEvent ? EventSignal : Default);
+        IsDownloading = true;
     }
 
     void GenerateSpaceView(SignalIndex.NormalSignalData Data) //only normal cause that has the relevant contents
     {
+        //06-06-2025 : GA DIT NOG TESTEN
+        GameObject appearance = Data.Appearance;
+        appearance = Instantiate(appearance, SpaceView);
+        appearance.transform.localPosition = Data.AppearanceOffset;
+        appearance.transform.localRotation = Quaternion.Euler(Data.AppearanceRot);
+        appearance.transform.localScale = Data.AppearanceScale;
 
     }
 

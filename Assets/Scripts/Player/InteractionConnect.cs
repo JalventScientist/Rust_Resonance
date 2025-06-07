@@ -7,13 +7,7 @@ public class InteractionConnect : MonoBehaviour
     PlrMovement Movement;
 
     public bool HoldSelection = false;
-
-
-    #region ugly code lmao
-    //HoldInteraction holdInteraction; //Inherited Class
-    //SingleInteraction singleInteraction; //Inherited Class
-    Interactable interactable; //Base class
-    #endregion
+    public Interactable interactable; //Base class
 
     void Start()
     {

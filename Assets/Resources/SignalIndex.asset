@@ -20,9 +20,10 @@ MonoBehaviour:
     Interference: 2
     SignalAudio: {fileID: 8300000, guid: c1055f5a791a9ce4ebc3b2a56021b6c0, type: 3}
     OnlyDisplayRaw: 0
-    Appearance: {fileID: 0}
+    AudioSize: 1
+    Appearance: {fileID: 919132149155446097, guid: 55d053fb4fa49864780d96411b1d033e, type: 3}
     AppearanceOffset: {x: 0, y: 0, z: 0}
-    AppearanceRot: {x: 0, y: 0, z: 0}
+    AppearanceRot: {x: -3.558, y: 9.593, z: 154.126}
     AppearanceScale: {x: 0, y: 0, z: 0}
   - id: n_kys
     Strength: 3
@@ -31,9 +32,10 @@ MonoBehaviour:
     Interference: 2
     SignalAudio: {fileID: 8300000, guid: 9ab3307edef77574da0d73eaee881305, type: 3}
     OnlyDisplayRaw: 0
-    Appearance: {fileID: 0}
+    AudioSize: 1
+    Appearance: {fileID: 919132149155446097, guid: 55d053fb4fa49864780d96411b1d033e, type: 3}
     AppearanceOffset: {x: 0, y: 0, z: 0}
-    AppearanceRot: {x: 0, y: 0, z: 0}
+    AppearanceRot: {x: -3.558, y: 9.593, z: 154.126}
     AppearanceScale: {x: 0, y: 0, z: 0}
   - id: n_wtf
     Strength: 2
@@ -42,9 +44,10 @@ MonoBehaviour:
     Interference: 2
     SignalAudio: {fileID: 8300000, guid: 4b8e0b669f930e14791b773b7836c36c, type: 3}
     OnlyDisplayRaw: 0
-    Appearance: {fileID: 0}
+    AudioSize: 1
+    Appearance: {fileID: 919132149155446097, guid: 55d053fb4fa49864780d96411b1d033e, type: 3}
     AppearanceOffset: {x: 0, y: 0, z: 0}
-    AppearanceRot: {x: 0, y: 0, z: 0}
+    AppearanceRot: {x: -3.558, y: 9.593, z: 154.126}
     AppearanceScale: {x: 0, y: 0, z: 0}
   EventSignalList:
   - id: e_fuckyou
@@ -54,9 +57,10 @@ MonoBehaviour:
     Interference: 2
     SignalAudio: {fileID: 8300000, guid: c1055f5a791a9ce4ebc3b2a56021b6c0, type: 3}
     OnlyDisplayRaw: 0
-    Appearance: {fileID: 0}
+    AudioSize: 1
+    Appearance: {fileID: 919132149155446097, guid: 55d053fb4fa49864780d96411b1d033e, type: 3}
     AppearanceOffset: {x: 0, y: 0, z: 0}
-    AppearanceRot: {x: 0, y: 0, z: 0}
+    AppearanceRot: {x: -3.558, y: 9.593, z: 154.126}
     AppearanceScale: {x: 0, y: 0, z: 0}
     EventTrigger: {fileID: 0}
     TriggerType: 0
@@ -67,9 +71,10 @@ MonoBehaviour:
     Interference: 2
     SignalAudio: {fileID: 8300000, guid: 9ab3307edef77574da0d73eaee881305, type: 3}
     OnlyDisplayRaw: 0
-    Appearance: {fileID: 0}
+    AudioSize: 1
+    Appearance: {fileID: 919132149155446097, guid: 55d053fb4fa49864780d96411b1d033e, type: 3}
     AppearanceOffset: {x: 0, y: 0, z: 0}
-    AppearanceRot: {x: 0, y: 0, z: 0}
+    AppearanceRot: {x: -3.558, y: 9.593, z: 154.126}
     AppearanceScale: {x: 0, y: 0, z: 0}
     EventTrigger: {fileID: 0}
     TriggerType: 0

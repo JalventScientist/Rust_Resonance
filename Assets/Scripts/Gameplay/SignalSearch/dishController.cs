@@ -4,6 +4,7 @@ using UnityEngine;
 using DG.Tweening;
 using UnityEngine.Events;
 using System.Collections.Generic;
+using UnityEngine.UI;
 
 public class dishController : MonoBehaviour
 {
@@ -39,7 +40,7 @@ public class dishController : MonoBehaviour
 
     //Dish angles
 
-    Vector2 maxAzimuth = new Vector2(0,360);
+    Vector2 maxAzimuth = new Vector2(0, 360);
     Vector2 maxElevation = new Vector2(-90, 90);
 
     Vector2 PlrInput;
@@ -50,7 +51,7 @@ public class dishController : MonoBehaviour
     public bool Active = false;
     bool ListControllable = false;
     bool ListDebounce = false;
-    
+
 
     bool Scanning = false;
 
@@ -62,7 +63,14 @@ public class dishController : MonoBehaviour
 
     public int pullStrength = 5; //Any signal with a strength lower than this won't be pulled by the scanner
 
-    
+
+    [Header("Errors")]
+    [SerializeField] TMP_Text ErrorText; //Text to display errors
+    [SerializeField] Image ErrorImage;
+
+    DownloadSteak SignalDownloader;
+
+    IEnumerator availableCoroutine;
 
     private void Start()
     {
@@ -71,13 +79,14 @@ public class dishController : MonoBehaviour
         scanTransform = ScanEffect.transform;
         Plr = GameObject.FindWithTag("Player").transform;
         ScanEffect.SetActive(false);
+        SignalDownloader = FindFirstObjectByType<DownloadSteak>();
     }
 
     private void Update()
     {
         if (Active)
         {
-            if(Scanning)
+            if (Scanning)
                 PlrInput = Vector2.zero;
             else
                 PlrInput = new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"));
@@ -89,19 +98,20 @@ public class dishController : MonoBehaviour
             if (Input.GetKeyDown(keybinds.MenuKey))
             {
                 TriggerActivity(false);
-                OnExit.Invoke();   
+                OnExit.Invoke();
             }
             if (Input.GetKeyDown(keybinds.JumpKey) && !Scanning && !Debounce)
             {
                 Debounce = true;
                 StartCoroutine(Scan());
-            } else if (Input.GetKeyUp(keybinds.JumpKey))
+            }
+            else if (Input.GetKeyUp(keybinds.JumpKey))
             {
                 Debounce = false;
             }
 
 
-            if(SelectedSignals.Count > 1 && !Scanning)
+            if (SelectedSignals.Count > 1 && !Scanning)
             {
                 ListInput();
             }
@@ -119,7 +129,7 @@ public class dishController : MonoBehaviour
     void ListInput()
     {
         //print(ListDebounce);
-        if(Input.GetKeyDown(keybinds.SelectDown) && !ListDebounce)
+        if (Input.GetKeyDown(keybinds.SelectDown) && !ListDebounce)
         {
             ListDebounce = true;
             SelectSignal(false);
@@ -133,11 +143,13 @@ public class dishController : MonoBehaviour
         {
             ListDebounce = false;
         }
+
     }
 
     void ConfirmSignal()
     {
 
+        SelectedSignals[SignalIndex].LockedIn = true; //Display the proper signal type.
     }
 
     void SelectSignal(bool Direction) //true = up, false = down
@@ -162,13 +174,14 @@ public class dishController : MonoBehaviour
             OGPos = PlayerCamera.localPosition;
             PlayerCamera.gameObject.GetComponent<CursorLocker>().SetOrientation(Orientation.Locked);
 
-        } else
+        }
+        else
         {
             Active = false;
             PlayerCamera.parent = Plr;
             PlayerCamera.localRotation = OGRot;
             PlayerCamera.localPosition = OGPos;
-            
+
             PlayerCamera.gameObject.GetComponent<CursorLocker>().SetOrientation(Orientation.Locked);
 
 
@@ -177,7 +190,7 @@ public class dishController : MonoBehaviour
 
     void ClearSignalIndex()
     {
-        foreach(SignalAnim signal in SelectedSignals)
+        foreach (SignalAnim signal in SelectedSignals)
         {
             signal.DisplaySignal(false);
         }
@@ -212,7 +225,7 @@ public class dishController : MonoBehaviour
         }
         print(ExtraAzSet);
         print(ExtraAz);
-            foreach (Transform root in SignalRoot)
+        foreach (Transform root in SignalRoot)
         {
 
             SignalAnim signal = root.GetChild(0).GetComponent<SignalAnim>();
@@ -236,7 +249,7 @@ public class dishController : MonoBehaviour
                 signal.DisplaySignal();
             }
         }
-        if(SelectedSignals.Count > 0)
+        if (SelectedSignals.Count > 0)
         {
             SetupListControl();
         }
@@ -265,5 +278,18 @@ public class dishController : MonoBehaviour
         CreateSignalIndicator();
         Scanning = false;
         yield return null;
+    }
+
+    IEnumerator DisplayError(string message)
+    {
+        WaitForSeconds wait = new WaitForSeconds(0.75f);
+        ErrorText.text = message;
+        for (int i = 0; i < 2; i++)
+        {
+            ErrorImage.enabled = true;
+            yield return wait;
+            ErrorImage.enabled = false;
+            yield return wait;
+        }
     }
 }

@@ -1,5 +1,6 @@
 using System.IO;
 using UnityEngine;
+using System.Collections;
 
 public class Keybinds : MonoBehaviour
 {
@@ -20,6 +21,7 @@ public class Keybinds : MonoBehaviour
     [Header("Signal Navigation")]
     public KeyCode SelectUp = KeyCode.UpArrow;
     public KeyCode SelectDown = KeyCode.DownArrow;
+    public KeyCode LockSignal = KeyCode.Return; // the enter key but it apparently it's called `return`
 
     [Header("Globally Used Bools")]
     public bool UsingAltInteraction;
