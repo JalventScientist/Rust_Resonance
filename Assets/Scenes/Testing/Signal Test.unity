@@ -7304,7 +7304,7 @@ MonoBehaviour:
   colormap:
     serializedVersion: 2
     key0: {r: 0, g: 0, b: 0, a: 1}
-    key1: {r: 1, g: 0, b: 0, a: 1}
+    key1: {r: 1, g: 0.39879924, b: 0, a: 1}
     key2: {r: 0, g: 0, b: 0, a: 0}
     key3: {r: 0, g: 0, b: 0, a: 0}
     key4: {r: 0, g: 0, b: 0, a: 0}
@@ -14490,6 +14490,14 @@ PrefabInstance:
     - target: {fileID: 2082982131775140353, guid: 0ea2d9c08e11ab14d96763a00b871478, type: 3}
       propertyPath: rotationRange.x
       value: 179
+      objectReference: {fileID: 0}
+    - target: {fileID: 2633628590740967480, guid: 0ea2d9c08e11ab14d96763a00b871478, type: 3}
+      propertyPath: colliderSize.x
+      value: 0.43
+      objectReference: {fileID: 0}
+    - target: {fileID: 2633628590740967480, guid: 0ea2d9c08e11ab14d96763a00b871478, type: 3}
+      propertyPath: colliderSize.z
+      value: 0.43
       objectReference: {fileID: 0}
     - target: {fileID: 2633628590740967480, guid: 0ea2d9c08e11ab14d96763a00b871478, type: 3}
       propertyPath: slidingEnabled
