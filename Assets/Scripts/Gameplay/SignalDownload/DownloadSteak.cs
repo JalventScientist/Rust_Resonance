@@ -19,6 +19,9 @@ public class DownloadSteak : MonoBehaviour
     TriggerHow TriggerType; //How the signal is triggered, affects when its event plays
     float Target = 1; //Target value for the signal, used for event signals
 
+    [SerializeField] TMP_Text QualityTMP;
+    [SerializeField] TMP_Text InterferenceTMP;
+
     [Header("Polarity and Frequency")]
     //Polarity and Frequency Values
     public float P_Margin = 40; // How close the polarity must be before it starts increasing as percentage
@@ -42,7 +45,7 @@ public class DownloadSteak : MonoBehaviour
 
     [SerializeField] bool IsDownloading = false;
     bool SavingPossible = false;
-    bool NewDownloadAvailable = true;
+    public bool NewDownloadAvailable = true;
 
     public float DownloadSpeed;
     float DownloadProgress = 0f;
@@ -58,6 +61,10 @@ public class DownloadSteak : MonoBehaviour
     [SerializeField] TMP_Text polarityActivity;
     [SerializeField] TMP_Text frequencyActivity;
 
+    private void Start()
+    {
+        DownloadBar.fillAmount = 0f;
+    }
 
     public void TogglePolarity()
     {
@@ -99,20 +106,35 @@ public class DownloadSteak : MonoBehaviour
             Interference = Default.Interference;
             TriggerType = TriggerHow.OnPlayProcessed; //Defaulted to ondownload but doesnt trigger
         }
+        QualityTMP.text = Quality.ToString().ToUpper();
+        InterferenceTMP.text = Interference.ToString().ToUpper();
+        P_Target = Random.Range(0, 360);
+        F_Target = Random.Range(0, 1000);
         GenerateSpaceView(isEvent ? EventSignal : Default);
         IsDownloading = true;
     }
 
     void GenerateSpaceView(SignalIndex.NormalSignalData Data) //only normal cause that has the relevant contents
     {
-        //06-06-2025 : GA DIT NOG TESTEN
         GameObject appearance = Data.Appearance;
+        SetLayerAllChildren(appearance.transform, LayerMask.NameToLayer("SpaceRender"));
         appearance = Instantiate(appearance, SpaceView);
         appearance.transform.localPosition = Data.AppearanceOffset;
         appearance.transform.localRotation = Quaternion.Euler(Data.AppearanceRot);
         appearance.transform.localScale = Data.AppearanceScale;
 
     }
+
+    void SetLayerAllChildren(Transform root, int layer)
+    {
+        var children = root.GetComponentsInChildren<Transform>(includeInactive: true);
+        foreach (var child in children)
+        {
+            //            Debug.Log(child.name);
+            child.gameObject.layer = layer;
+        }
+    }
+
 
     void CheckPolarity()
     {
@@ -201,7 +223,7 @@ public class DownloadSteak : MonoBehaviour
 
                 float avgAccuracy = ((P_Accuracy + F_Accuracy) / 2f) / 100f;
                 float accuracyMultiplier = Mathf.Pow(avgAccuracy, 5);
-                DownloadIncrement = (accuracyMultiplier * QualityMultiplier * Time.deltaTime) / InterferenceMultiplier;
+                DownloadIncrement = ((accuracyMultiplier * QualityMultiplier * Time.deltaTime) / InterferenceMultiplier) * DownloadSpeed;
                 
             } else
             {

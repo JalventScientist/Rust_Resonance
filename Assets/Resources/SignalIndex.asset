@@ -24,7 +24,7 @@ MonoBehaviour:
     Appearance: {fileID: 919132149155446097, guid: 55d053fb4fa49864780d96411b1d033e, type: 3}
     AppearanceOffset: {x: 0, y: 0, z: 0}
     AppearanceRot: {x: -3.558, y: 9.593, z: 154.126}
-    AppearanceScale: {x: 0, y: 0, z: 0}
+    AppearanceScale: {x: 30, y: 30, z: 30}
   - id: n_kys
     Strength: 3
     SignalTexture: {fileID: 21300000, guid: 12c58a6281269e54a89a3878423aa9d3, type: 3}
@@ -36,7 +36,7 @@ MonoBehaviour:
     Appearance: {fileID: 919132149155446097, guid: 55d053fb4fa49864780d96411b1d033e, type: 3}
     AppearanceOffset: {x: 0, y: 0, z: 0}
     AppearanceRot: {x: -3.558, y: 9.593, z: 154.126}
-    AppearanceScale: {x: 0, y: 0, z: 0}
+    AppearanceScale: {x: 30, y: 30, z: 30}
   - id: n_wtf
     Strength: 2
     SignalTexture: {fileID: 21300000, guid: 12c58a6281269e54a89a3878423aa9d3, type: 3}
@@ -48,7 +48,7 @@ MonoBehaviour:
     Appearance: {fileID: 919132149155446097, guid: 55d053fb4fa49864780d96411b1d033e, type: 3}
     AppearanceOffset: {x: 0, y: 0, z: 0}
     AppearanceRot: {x: -3.558, y: 9.593, z: 154.126}
-    AppearanceScale: {x: 0, y: 0, z: 0}
+    AppearanceScale: {x: 30, y: 30, z: 30}
   EventSignalList:
   - id: e_fuckyou
     Strength: 3
@@ -61,7 +61,7 @@ MonoBehaviour:
     Appearance: {fileID: 919132149155446097, guid: 55d053fb4fa49864780d96411b1d033e, type: 3}
     AppearanceOffset: {x: 0, y: 0, z: 0}
     AppearanceRot: {x: -3.558, y: 9.593, z: 154.126}
-    AppearanceScale: {x: 0, y: 0, z: 0}
+    AppearanceScale: {x: 30, y: 30, z: 30}
     EventTrigger: {fileID: 0}
     TriggerType: 0
   - id: e_kanker
@@ -75,7 +75,7 @@ MonoBehaviour:
     Appearance: {fileID: 919132149155446097, guid: 55d053fb4fa49864780d96411b1d033e, type: 3}
     AppearanceOffset: {x: 0, y: 0, z: 0}
     AppearanceRot: {x: -3.558, y: 9.593, z: 154.126}
-    AppearanceScale: {x: 0, y: 0, z: 0}
+    AppearanceScale: {x: 30, y: 30, z: 30}
     EventTrigger: {fileID: 0}
     TriggerType: 0
   ForcedEventSignalList: []

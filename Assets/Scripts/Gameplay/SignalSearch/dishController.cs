@@ -9,6 +9,7 @@ using UnityEngine.UI;
 public class dishController : MonoBehaviour
 {
     Keybinds keybinds;
+    SignalIndex signalIndex; //Signal Index to get the signals from
 
     //Objects & Components
     [Header("Main UI")]
@@ -68,7 +69,7 @@ public class dishController : MonoBehaviour
     [SerializeField] TMP_Text ErrorText; //Text to display errors
     [SerializeField] Image ErrorImage;
 
-    DownloadSteak SignalDownloader;
+    [SerializeField] DownloadSteak SignalDownloader;
 
     IEnumerator availableCoroutine;
 
@@ -79,7 +80,8 @@ public class dishController : MonoBehaviour
         scanTransform = ScanEffect.transform;
         Plr = GameObject.FindWithTag("Player").transform;
         ScanEffect.SetActive(false);
-        SignalDownloader = FindFirstObjectByType<DownloadSteak>();
+        availableCoroutine = DisplayError("SIGNAL DOWNLOAD BUSY");
+        signalIndex = Resources.Load<SignalIndex>("SignalIndex");
     }
 
     private void Update()
@@ -111,7 +113,7 @@ public class dishController : MonoBehaviour
             }
 
 
-            if (SelectedSignals.Count > 1 && !Scanning)
+            if (SelectedSignals.Count > 0 && !Scanning)
             {
                 ListInput();
             }
@@ -129,32 +131,67 @@ public class dishController : MonoBehaviour
     void ListInput()
     {
         //print(ListDebounce);
-        if (Input.GetKeyDown(keybinds.SelectDown) && !ListDebounce)
+        if(SelectedSignals.Count > 1)
+        {
+            if (Input.GetKeyDown(keybinds.SelectDown) && !ListDebounce)
+            {
+                ListDebounce = true;
+                SelectSignal(false);
+            }
+            if (Input.GetKeyDown(keybinds.SelectUp) && !ListDebounce)
+            {
+                ListDebounce = true;
+                SelectSignal(true);
+            }
+        }
+        if (Input.GetKeyDown(keybinds.LockSignal) && !ListDebounce)
         {
             ListDebounce = true;
-            SelectSignal(false);
+            ConfirmSignal();
         }
-        if (Input.GetKeyDown(keybinds.SelectUp) && !ListDebounce)
-        {
-            ListDebounce = true;
-            SelectSignal(true);
-        }
-        if (Input.GetKeyUp(keybinds.SelectDown) || Input.GetKeyUp(keybinds.SelectUp) && ListDebounce)
+        if (Input.GetKeyUp(keybinds.SelectDown) || Input.GetKeyUp(keybinds.SelectUp) || Input.GetKeyUp(keybinds.LockSignal) && ListDebounce)
         {
             ListDebounce = false;
         }
+
+
 
     }
 
     void ConfirmSignal()
     {
-
-        SelectedSignals[SignalIndex].LockedIn = true; //Display the proper signal type.
+        if (SignalDownloader.NewDownloadAvailable)
+        {
+            SelectedSignals[SignalIndex].LockedIn = true;
+            var Signal = default(object);
+            var EventSignal = default(object);
+            string[] signalIdentifier = SelectedSignals[SignalIndex].SignalID.Split('_');
+            if (signalIdentifier[0].ToLower() == "e") // Normal Signal
+            {
+                EventSignal = signalIndex.EventSignalList.Find(signal => signal.id == SelectedSignals[SignalIndex].SignalID);
+            }
+            else
+            {
+                Signal = signalIndex.SignalList.Find(signal => signal.id == SelectedSignals[SignalIndex].SignalID);
+            }
+            if(Signal != null)
+            {
+                SignalDownloader.SetSignal((SignalIndex.NormalSignalData)Signal);
+            } else if (EventSignal != null)
+            {
+                SignalDownloader.SetSignal((SignalIndex.EventSignal)EventSignal);
+            }
+            Destroy(SelectedSignals[SignalIndex].gameObject);
+        }
+        else
+        {
+            StopCoroutine(availableCoroutine);
+            StartCoroutine(availableCoroutine);
+        }
     }
 
     void SelectSignal(bool Direction) //true = up, false = down
     {
-        print("direction: " + Direction);
         SelectedSignals[SignalIndex].ConsiderSelect(false); //Unselect the current signal
         SignalIndex = Direction ? SignalIndex + 1 : SignalIndex - 1;
         if (SignalIndex >= SelectedSignals.Count)
@@ -223,16 +260,10 @@ public class dishController : MonoBehaviour
         {
             ExtraAz = new Vector2(0, 0); //No extra azimuth margin needed
         }
-        print(ExtraAzSet);
-        print(ExtraAz);
         foreach (Transform root in SignalRoot)
         {
 
             SignalAnim signal = root.GetChild(0).GetComponent<SignalAnim>();
-            if (ExtraAzSet)
-            {
-                print("Comparing signal: " + signal.AzElData + " with overflow: " + ExtraAz);
-            }
             if ((signal != null && signal.AzElData.x >= AzMargin.x && signal.AzElData.x <= AzMargin.y && signal.AzElData.y >= ElMargin.x && signal.AzElData.y <= ElMargin.y))
             {
                 SelectedSignals.Add(signal);
