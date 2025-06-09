@@ -56,6 +56,10 @@ public class SpectroGram : MonoBehaviour
                 DrawColumn();
             }
         }
+        if (!Player.isPlaying) //Stop drawing when the audio stops
+        {
+            Drawing = false;
+        }
     }
 
     void DrawColumn()
