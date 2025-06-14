@@ -92,6 +92,10 @@ public class WaveTexture : MonoBehaviour
         {
             Debug.LogError($"{nameof(WaveTexture)}: No audio source or clip assigned.");
         }
+    }
+
+    public void StartRenderingAudio()
+    {
         RenderingAudio = true;
     }
 
