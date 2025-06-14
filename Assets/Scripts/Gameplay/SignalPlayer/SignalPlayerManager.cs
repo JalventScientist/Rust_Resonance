@@ -9,6 +9,8 @@ public class AudioManager : MonoBehaviour
 
     public void AssignAudio(AudioClip clip)
     {
-        
+        AudioSource.clip = clip;
+        spectrogram.AssignNewAudio();
+        WaveTex.RenderNew();
     }
 }

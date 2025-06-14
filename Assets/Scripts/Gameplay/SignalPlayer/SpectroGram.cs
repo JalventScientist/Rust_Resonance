@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
@@ -26,7 +27,10 @@ public class SpectroGram : MonoBehaviour
 
     private void Awake()
     {
-        img = GetComponent<RawImage>();
+        if (img.IsUnityNull())
+        {
+            img = GetComponent<RawImage>();
+        }
         height = fftSize / 2;
         if (!scroll)
         {
@@ -43,6 +47,11 @@ public class SpectroGram : MonoBehaviour
         tex.filterMode = FilterMode.Point;
         ClearTexture(Color.black);
         img.texture = tex;
+    }
+
+    public void AssignNewAudio()
+    {
+        Awake(); //Reinitialize
     }
 
     void Update()
