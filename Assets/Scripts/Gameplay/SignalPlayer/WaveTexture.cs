@@ -23,7 +23,7 @@ public class WaveTexture : MonoBehaviour
     int lastDrawn = -1;
     float maxAmplitude = 1f;
 
-    bool RenderingAudio = false;
+    [SerializeField] bool RenderingAudio = false;
 
     void Start()
     {

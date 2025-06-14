@@ -3202,9 +3202,9 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: da4682deef4ac3b46a93e7023e099845, type: 3}
-  m_PlayOnAwake: 0
+  m_audioClip: {fileID: 8300000, guid: 479b25c863c22b7498c08a7acdec62f4, type: 3}
+  m_Resource: {fileID: 8300000, guid: 479b25c863c22b7498c08a7acdec62f4, type: 3}
+  m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -8695,7 +8695,7 @@ GameObject:
   - component: {fileID: 1586125646}
   - component: {fileID: 1586125645}
   m_Layer: 5
-  m_Name: SpaceDisplay
+  m_Name: WaveAmp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9957,6 +9957,7 @@ MonoBehaviour:
   textureSize: 930
   stopWhenFull: 1
   gain: 1
+  RenderingAudio: 1
 --- !u!114 &1742789377
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12863,7 +12864,7 @@ GameObject:
   - component: {fileID: 2016772675}
   - component: {fileID: 2016772674}
   m_Layer: 5
-  m_Name: Progress
+  m_Name: Spectrogram
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
