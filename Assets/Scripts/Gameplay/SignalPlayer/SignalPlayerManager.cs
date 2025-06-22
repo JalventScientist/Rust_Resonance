@@ -13,4 +13,16 @@ public class AudioManager : MonoBehaviour
         spectrogram.AssignNewAudio();
         WaveTex.RenderNew();
     }
+
+    public void ToggleAudioPlay(bool ForcedStop = false)
+    {
+        if (AudioSource.isPlaying || ForcedStop)
+        {
+            AudioSource.Stop();
+        }
+        else
+        {
+            AudioSource.Play();
+        }
+    }
 }

@@ -138,7 +138,7 @@ public class DownloadSteak : MonoBehaviour
 
     void CheckPolarity()
     {
-        if (Mathf.Abs(P_Current - P_Target) <= P_Margin)
+        if ((Mathf.Abs(P_Current - P_Target) <= P_Margin) && IsDownloading)
         {
             P_Accuracy = 100 - (Mathf.Abs(P_Current - P_Target) / P_Margin * 100);
         }
@@ -150,7 +150,7 @@ public class DownloadSteak : MonoBehaviour
 
     void CheckFrequency()
     {
-        if (Mathf.Abs(F_Current - F_Target) <= F_Margin)
+        if ((Mathf.Abs(F_Current - F_Target) <= F_Margin) && IsDownloading)
         {
             F_Accuracy = 100 - (Mathf.Abs(F_Current - F_Target) / P_Margin * 100);
         }
@@ -158,6 +158,18 @@ public class DownloadSteak : MonoBehaviour
         {
            F_Accuracy = 0;
         }
+    }
+
+    public void Wipe()
+    {
+        IsDownloading = false;
+        DownloadProgress = 0f;
+        P_Accuracy = 0f;
+        F_Accuracy = 0f;
+        PolarityText.text = "0.00";
+        FrequencyText.text = "0.00";
+        PolarityBar.fillAmount = 0f;
+        FrequencyBar.fillAmount = 0f;
     }
 
     private void Update()
