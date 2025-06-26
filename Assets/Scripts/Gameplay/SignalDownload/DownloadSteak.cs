@@ -6,6 +6,9 @@ using UnityEngine.UI;
 
 public class DownloadSteak : MonoBehaviour
 {
+
+    SignalPlayerManager audioManager;
+
     //The signal itself
     SignalIndex.NormalSignalData Default;
     SignalIndex.EventSignal EventSignal;
@@ -64,6 +67,7 @@ public class DownloadSteak : MonoBehaviour
     private void Start()
     {
         DownloadBar.fillAmount = 0f;
+        audioManager = FindFirstObjectByType<SignalPlayerManager>();
     }
 
     public void TogglePolarity()
@@ -158,6 +162,12 @@ public class DownloadSteak : MonoBehaviour
         {
            F_Accuracy = 0;
         }
+    }
+
+    public void SaveAudio()
+    {
+        audioManager.AssignAudio(Default != null ? Default : EventSignal);
+        Wipe();
     }
 
     public void Wipe()

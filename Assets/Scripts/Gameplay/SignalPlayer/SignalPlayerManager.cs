@@ -1,28 +1,49 @@
 using UnityEngine;
+using static Unity.VisualScripting.Member;
 
-public class AudioManager : MonoBehaviour
+public class SignalPlayerManager : MonoBehaviour
 {
-    AudioSource AudioSource;
+    AudioSource source;
 
     [SerializeField] SpectroGram spectrogram;
     [SerializeField] WaveTexture WaveTex;
 
-    public void AssignAudio(AudioClip clip)
+    bool TriggerEvent;
+    float ticksRequired = 10f;
+
+    GameObject SpawnedTrigger; //Assigned on an event Signal.
+
+    public void AssignAudio(SignalIndex.NormalSignalData Data)
     {
-        AudioSource.clip = clip;
+        source.clip = Data.SignalAudio;
+        spectrogram.AssignNewAudio();
+        WaveTex.RenderNew();
+    }
+    public void AssignAudio(SignalIndex.EventSignal Data)
+    {
+        source.clip = Data.SignalAudio;
+        TriggerEvent = true;
         spectrogram.AssignNewAudio();
         WaveTex.RenderNew();
     }
 
     public void ToggleAudioPlay(bool ForcedStop = false)
     {
-        if (AudioSource.isPlaying || ForcedStop)
+        if (source.isPlaying || ForcedStop)
         {
-            AudioSource.Stop();
+            source.Stop();
         }
         else
         {
-            AudioSource.Play();
+            source.Play();
+        }
+    }
+
+    public void FixedUpdate()
+    {
+        if(source.isPlaying && TriggerEvent)
+        {
+
         }
     }
 }
