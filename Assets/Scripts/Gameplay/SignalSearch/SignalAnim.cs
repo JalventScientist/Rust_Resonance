@@ -53,8 +53,8 @@ public class SignalAnim : MonoBehaviour
         if (!spriteRenderer.IsUnityNull())
         {
             GetComponent<SpriteRenderer>().enabled = toggle; // Enable or disable the sprite renderer based on selection
+            spriteRenderer.color = toggle ? new Color(1, 1, 1, 1f) : new Color(1, 1, 1, .25f);
         }
-        spriteRenderer.color = toggle ? new Color(1, 1, 1, 1f) : new Color(1, 1, 1, .25f);
     }
 
     private void OnDestroy()

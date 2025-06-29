@@ -30,6 +30,7 @@ public class dishController : MonoBehaviour
     [SerializeField] Transform TargetCamPos;
     Transform Plr;
     [SerializeField] Transform SignalRoot;
+    [SerializeField] Transform ResultList;
 
     Vector3 OGPos;
     Quaternion OGRot;
@@ -182,10 +183,17 @@ public class dishController : MonoBehaviour
                 SignalDownloader.SetSignal((SignalIndex.EventSignal)EventSignal);
             }
             Destroy(SelectedSignals[SignalIndex].gameObject);
+            SelectedSignals.RemoveAt(SignalIndex); //Remove the signal from the list
+            if(SelectedSignals.Count+1 > 1) //Check if there is still more than a single signal including compensation for the just removed
+            {
+                SignalIndex = 0;
+                SelectedSignals[SignalIndex].ConsiderSelect(true); //Select the first signal in the list
+            }
         }
         else
         {
             StopCoroutine(availableCoroutine);
+            availableCoroutine = DisplayError("SIGNAL DOWNLOAD BUSY");
             StartCoroutine(availableCoroutine);
         }
     }
@@ -230,6 +238,10 @@ public class dishController : MonoBehaviour
         foreach (SignalAnim signal in SelectedSignals)
         {
             signal.DisplaySignal(false);
+        }
+        foreach(Transform WipedSignal in ResultList)
+        {
+            Destroy(WipedSignal.gameObject); //Get rid of all the signals indicating either a removed signal or one that's being downloaded
         }
         SelectedSignals.Clear();
     }
@@ -313,14 +325,16 @@ public class dishController : MonoBehaviour
 
     IEnumerator DisplayError(string message)
     {
+        print("Called");
         WaitForSeconds wait = new WaitForSeconds(0.75f);
         ErrorText.text = message;
         for (int i = 0; i < 2; i++)
         {
-            ErrorImage.enabled = true;
+            ErrorImage.gameObject.SetActive(true);
             yield return wait;
-            ErrorImage.enabled = false;
+            ErrorImage.gameObject.SetActive(false);
             yield return wait;
         }
+        yield return null;
     }
 }

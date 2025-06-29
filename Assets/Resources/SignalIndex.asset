@@ -18,7 +18,7 @@ MonoBehaviour:
     SignalTexture: {fileID: 21300000, guid: 12c58a6281269e54a89a3878423aa9d3, type: 3}
     Quality: 1
     Interference: 2
-    SignalAudio: {fileID: 8300000, guid: c1055f5a791a9ce4ebc3b2a56021b6c0, type: 3}
+    SignalAudio: {fileID: 8300000, guid: 12cfaf114f660494e857f2f451dae1a6, type: 3}
     OnlyDisplayRaw: 0
     AudioSize: 1
     Appearance: {fileID: 919132149155446097, guid: 55d053fb4fa49864780d96411b1d033e, type: 3}
@@ -30,7 +30,7 @@ MonoBehaviour:
     SignalTexture: {fileID: 21300000, guid: 12c58a6281269e54a89a3878423aa9d3, type: 3}
     Quality: 1
     Interference: 2
-    SignalAudio: {fileID: 8300000, guid: 9ab3307edef77574da0d73eaee881305, type: 3}
+    SignalAudio: {fileID: 8300000, guid: 12cfaf114f660494e857f2f451dae1a6, type: 3}
     OnlyDisplayRaw: 0
     AudioSize: 1
     Appearance: {fileID: 919132149155446097, guid: 55d053fb4fa49864780d96411b1d033e, type: 3}
@@ -42,7 +42,7 @@ MonoBehaviour:
     SignalTexture: {fileID: 21300000, guid: 12c58a6281269e54a89a3878423aa9d3, type: 3}
     Quality: 1
     Interference: 2
-    SignalAudio: {fileID: 8300000, guid: 4b8e0b669f930e14791b773b7836c36c, type: 3}
+    SignalAudio: {fileID: 8300000, guid: 12cfaf114f660494e857f2f451dae1a6, type: 3}
     OnlyDisplayRaw: 0
     AudioSize: 1
     Appearance: {fileID: 919132149155446097, guid: 55d053fb4fa49864780d96411b1d033e, type: 3}
@@ -55,7 +55,7 @@ MonoBehaviour:
     SignalTexture: {fileID: 21300000, guid: 12c58a6281269e54a89a3878423aa9d3, type: 3}
     Quality: 1
     Interference: 2
-    SignalAudio: {fileID: 8300000, guid: c1055f5a791a9ce4ebc3b2a56021b6c0, type: 3}
+    SignalAudio: {fileID: 8300000, guid: 12cfaf114f660494e857f2f451dae1a6, type: 3}
     OnlyDisplayRaw: 0
     AudioSize: 1
     Appearance: {fileID: 919132149155446097, guid: 55d053fb4fa49864780d96411b1d033e, type: 3}
@@ -69,7 +69,7 @@ MonoBehaviour:
     SignalTexture: {fileID: 21300000, guid: 12c58a6281269e54a89a3878423aa9d3, type: 3}
     Quality: 1
     Interference: 2
-    SignalAudio: {fileID: 8300000, guid: 9ab3307edef77574da0d73eaee881305, type: 3}
+    SignalAudio: {fileID: 8300000, guid: 12cfaf114f660494e857f2f451dae1a6, type: 3}
     OnlyDisplayRaw: 0
     AudioSize: 1
     Appearance: {fileID: 919132149155446097, guid: 55d053fb4fa49864780d96411b1d033e, type: 3}

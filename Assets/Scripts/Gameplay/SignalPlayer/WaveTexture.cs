@@ -23,23 +23,42 @@ public class WaveTexture : MonoBehaviour
     int lastDrawn = -1;
     float maxAmplitude = 1f;
 
-    [SerializeField] bool RenderingAudio = false;
+    public bool RenderingAudio = false;
+
+    private void Awake()
+    {
+        img = GetComponent<RawImage>();
+    }
 
     void Start()
     {
-        if (audioSource == null || audioSource.clip == null)
+        
+        if ((audioSource == null || audioSource.clip == null) && RenderingAudio)
         {
             Debug.LogError($"{nameof(WaveTexture)}: assign an AudioSource with a clip.");
-            enabled = false;
             return;
         }
+        if (audioSource.clip)
+        {
+            SetAudioData();
+        }
+        totalPixels = textureSize * textureSize;
+        tex = new Texture2D(textureSize, textureSize, TextureFormat.RGB24, false);
+        tex.filterMode = FilterMode.Point;
+        Color[] fill = new Color[totalPixels];
+        for (int i = 0; i < totalPixels; ++i) fill[i] = Color.black;
+        tex.SetPixels(fill);
+        tex.Apply(false);
+        img.texture = tex;
+    }
 
-        img = GetComponent<RawImage>();
+    void SetAudioData()
+    {
 
         var clip = audioSource.clip;
         channels = clip.channels;
         totalFrames = clip.samples;
-        totalPixels = textureSize * textureSize;
+        
         samples = new float[totalFrames * channels];
         clip.GetData(samples, 0);
         maxAmplitude = 0f;
@@ -48,14 +67,6 @@ public class WaveTexture : MonoBehaviour
             float abs = Mathf.Abs(samples[i]);
             if (abs > maxAmplitude) maxAmplitude = abs;
         }
-        tex = new Texture2D(textureSize, textureSize, TextureFormat.RGB24, false);
-        tex.filterMode = FilterMode.Point;
-        Color[] fill = new Color[totalPixels];
-        for (int i = 0; i < totalPixels; ++i) fill[i] = Color.black;
-        tex.SetPixels(fill);
-        tex.Apply(false);
-
-        img.texture = tex;
     }
 
     void Update()
@@ -94,12 +105,7 @@ public class WaveTexture : MonoBehaviour
         }
     }
 
-    public void StartRenderingAudio()
-    {
-        RenderingAudio = true;
-    }
-
-        void ClearTexture(Color color)
+    void ClearTexture(Color color)
     {
         Color[] pixels = new Color[930 * 930];
         for (int i = 0; i < pixels.Length; i++)

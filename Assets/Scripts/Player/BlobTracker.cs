@@ -20,7 +20,7 @@ public class BlobTracker : MonoBehaviour
 
     void Update()
     {
-        target = interactionConnect.interactable?.transform;
+        target = interactionConnect.interactable && interactionConnect.interactable.Selected ? interactionConnect.interactable.transform : null;
         interactable = interactionConnect.interactable;
         if (target == null || blobUI == null || mainCam == null || canvas == null) 
         { 

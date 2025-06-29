@@ -96,6 +96,7 @@ public class DownloadSteak : MonoBehaviour
 
     void InitSignal()
     {
+        NewDownloadAvailable = false;
         bool isEvent = EventSignal != null;
         if (isEvent)
         {
@@ -126,6 +127,7 @@ public class DownloadSteak : MonoBehaviour
         appearance.transform.localPosition = Data.AppearanceOffset;
         appearance.transform.localRotation = Quaternion.Euler(Data.AppearanceRot);
         appearance.transform.localScale = Data.AppearanceScale;
+        appearance.name = "appearance";
 
     }
 
@@ -142,9 +144,13 @@ public class DownloadSteak : MonoBehaviour
 
     void CheckPolarity()
     {
+        float P_Target2 = P_Target + 360f; //to allow a clean transition when snapping from 0 to 360 degrees
         if ((Mathf.Abs(P_Current - P_Target) <= P_Margin) && IsDownloading)
         {
             P_Accuracy = 100 - (Mathf.Abs(P_Current - P_Target) / P_Margin * 100);
+        } else if ((Mathf.Abs(P_Current - P_Target2) <= P_Margin) && IsDownloading)
+        {
+            P_Accuracy = 100 - (Mathf.Abs(P_Current - P_Target2) / P_Margin * 100);
         }
         else
         {
@@ -180,6 +186,8 @@ public class DownloadSteak : MonoBehaviour
         FrequencyText.text = "0.00";
         PolarityBar.fillAmount = 0f;
         FrequencyBar.fillAmount = 0f;
+        Destroy(SpaceView.Find("appearance").gameObject);
+        NewDownloadAvailable = true;
     }
 
     private void Update()
@@ -204,10 +212,10 @@ public class DownloadSteak : MonoBehaviour
             F_Current = Mathf.Clamp(F_Current, 0, 1000);
         }
 
-        PolarityText.text = P_Current.ToString("F2");
+        PolarityText.text = P_Current.ToString("F2")  + "°";
         PolarityBar.fillAmount = P_Accuracy / 100f;
 
-        FrequencyText.text = F_Current.ToString("F2");
+        FrequencyText.text = F_Current.ToString("F2") + "Hz";
         FrequencyBar.fillAmount = F_Accuracy / 100f;
         CheckPolarity();
         CheckFrequency();
