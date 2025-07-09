@@ -58,6 +58,7 @@ public class HoldInteraction : Interactable
     public override void Start()
     {
         HeldInteraction = true;
+        RemoveBlobOnHeld = true; //Remove the blob when holding this interaction
         base.Start();
     }
 

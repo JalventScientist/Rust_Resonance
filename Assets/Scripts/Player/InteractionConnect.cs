@@ -4,6 +4,7 @@ using UnityEngine;
 public class InteractionConnect : MonoBehaviour
 {
     [SerializeField] float Range;
+    [SerializeField] float MaxRange = 1.4f; //Minimum distance for selection to appear
     PlrMovement Movement;
 
     public bool HoldSelection = false;
@@ -63,8 +64,9 @@ public class InteractionConnect : MonoBehaviour
         {
             interactable.Selected = true;
             float Distance = Vector3.Distance(transform.position, interactable.transform.position);
-            if(Distance > 1.4f)
+            if(Distance > MaxRange)
             {
+                print("out of range: " + Distance.ToString() + " > " + MaxRange.ToString());
                 interactable.ForcestopInteraction();
                 interactable.isInteracting = false;
                 interactable.Selected = false;

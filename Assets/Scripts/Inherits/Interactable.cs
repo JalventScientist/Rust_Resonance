@@ -24,6 +24,8 @@ public class Interactable : MonoBehaviour
 
     public string tooltip = "Interactable"; //What the game should read it as
 
+    public bool RemoveBlobOnHeld = false; //If true, the blob will be removed when the interaction is held
+
     public virtual void Start()
     {
         keybinds = GameObject.FindWithTag("GlobalConfig").GetComponent<Keybinds>();

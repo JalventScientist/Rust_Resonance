@@ -27,6 +27,11 @@ public class BlobTracker : MonoBehaviour
             blobUI.gameObject.SetActive(false);
             return;
         } 
+        if(interactable != null && interactable.isInteracting && interactable.RemoveBlobOnHeld) //Disable the blob if the interactable is being held and RemoveBlobOnHeld is true
+        {
+            blobUI.gameObject.SetActive(false);
+            return;
+        }
 
         Renderer rend = target.GetComponentInChildren<Renderer>();
         if (rend == null)
