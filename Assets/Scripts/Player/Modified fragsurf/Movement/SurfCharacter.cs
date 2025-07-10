@@ -11,6 +11,9 @@ namespace Fragsurf.Movement {
     [AddComponentMenu ("Fragsurf/Surf Character")]
     public class SurfCharacter : MonoBehaviour, ISurfControllable {
 
+        ConfigurableJoint joint;
+
+
         public enum ColliderType {
             Capsule,
             Box
@@ -101,7 +104,7 @@ namespace Fragsurf.Movement {
         private void Awake () {
             
             _controller.playerTransform = playerRotationTransform;
-            
+            joint = gameObject.GetComponent<ConfigurableJoint>();
             if (viewTransform != null) {
 
                 _controller.camera = viewTransform;
@@ -226,6 +229,8 @@ namespace Fragsurf.Movement {
             
             // Previous movement code
             Vector3 positionalMovement = transform.position - prevPosition;
+            print(positionalMovement);
+            print("Restraining force: " + joint.currentForce + " With torque " + joint.currentTorque);
             transform.position = prevPosition;
             moveData.origin += positionalMovement;
 
