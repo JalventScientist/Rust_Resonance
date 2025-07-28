@@ -290,7 +290,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 254743811074418284}
-  - component: {fileID: 3318823688885076624}
   - component: {fileID: 2082982131775140353}
   - component: {fileID: 3279599764780768446}
   m_Layer: 8
@@ -316,21 +315,6 @@ Transform:
   - {fileID: 1193457042283910397}
   m_Father: {fileID: 7399904013870734264}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3318823688885076624
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3711605202350958067}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bbc5b7fe33588b74fa07d0f904539a34, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Range: 2
-  HoldSelection: 0
-  interactable: {fileID: 0}
 --- !u!114 &2082982131775140353
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -461,7 +445,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7399904013870734264}
-  - component: {fileID: 2633628590740967480}
   - component: {fileID: 1955923811418902729}
   - component: {fileID: 5494109136998759898}
   m_Layer: 31
@@ -488,65 +471,6 @@ Transform:
   - {fileID: 254743811074418284}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2633628590740967480
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6356878794234575196}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601d4686cc0b70d45a98271d52094850, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  colliderSize: {x: 0.43, y: 2, z: 0.43}
-  weight: 75
-  rigidbodyPushForce: 2
-  solidCollider: 0
-  viewTransform: {fileID: 254743811074418284}
-  playerRotationTransform: {fileID: 7399904013870734264}
-  crouchingHeightMultiplier: 0.5
-  crouchingSpeed: 10
-  crouchingEnabled: 1
-  slidingEnabled: 0
-  laddersEnabled: 1
-  supportAngledLadders: 1
-  useStepOffset: 0
-  stepOffset: 0.32
-  movementConfig:
-    autoBhop: 0
-    gravity: 20
-    jumpForce: 6.5
-    friction: 6
-    maxSpeed: 6
-    maxVelocity: 50
-    slopeLimit: 45
-    clampAirSpeed: 0
-    airCap: 3.6
-    airAcceleration: 0.58
-    airFriction: 0.05
-    walkSpeed: 5
-    sprintSpeed: 8.11
-    acceleration: 17.3
-    deceleration: 12.28
-    crouchSpeed: 1.5
-    crouchAcceleration: 13.41
-    crouchDeceleration: 4
-    crouchFriction: 3
-    minimumSlideSpeed: 9
-    maximumSlideSpeed: 18
-    slideSpeedMultiplier: 1.75
-    slideFriction: 14
-    downhillSlideSpeedMultiplier: 2.5
-    slideDelay: 0.5
-    swimUpSpeed: 12
-    underwaterSwimSpeed: 3
-    underwaterAcceleration: 6
-    underwaterDeceleration: 3
-    underwaterFriction: 2
-    underwaterGravity: 6
-    underwaterVelocityDampening: 2
 --- !u!54 &1955923811418902729
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -749,6 +673,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Range: 7
+  MaxRange: 5
   HoldSelection: 0
   interactable: {fileID: 0}
 --- !u!114 &1270596060957214407

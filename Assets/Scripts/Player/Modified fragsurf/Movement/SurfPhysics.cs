@@ -1,5 +1,7 @@
 ﻿using UnityEngine;
 using Fragsurf.TraceUtil;
+using System;
+using Unity.VisualScripting.FullSerializer;
 
 namespace Fragsurf.Movement {
     public class SurfPhysics {
@@ -32,55 +34,64 @@ namespace Fragsurf.Movement {
         
         public static void ResolveCollisions (Collider collider, ref Vector3 origin, ref Vector3 velocity, float rigidbodyPushForce, float velocityMultiplier = 1f, float stepOffset = 0f, ISurfControllable surfer = null) {
 
-            // manual collision resolving
-            int numOverlaps = 0;
-            if (collider is CapsuleCollider) {
+            //if(collider.excludeLayers != Convert.ToInt32("10000000000000000000000000000000", 2))
+                // manual collision resolving
+                int numOverlaps = 0;
+                if (collider is CapsuleCollider)
+                {
 
-                var capc = collider as CapsuleCollider;
+                    var capc = collider as CapsuleCollider;
 
-                Vector3 point1, point2;
-                GetCapsulePoints (capc, origin, out point1, out point2);
+                    Vector3 point1, point2;
+                    GetCapsulePoints(capc, origin, out point1, out point2);
 
-                numOverlaps = Physics.OverlapCapsuleNonAlloc (point1, point2, capc.radius,
-                    _colliders, groundLayerMask, QueryTriggerInteraction.Ignore);
+                    numOverlaps = Physics.OverlapCapsuleNonAlloc(point1, point2, capc.radius,
+                        _colliders, groundLayerMask, QueryTriggerInteraction.Ignore);
 
-            } else if (collider is BoxCollider) {
+                }
+                else if (collider is BoxCollider)
+                {
 
-                numOverlaps = Physics.OverlapBoxNonAlloc (origin, collider.bounds.extents, _colliders,
-                    Quaternion.identity, groundLayerMask, QueryTriggerInteraction.Ignore);
-
-            }
-
-            Vector3 forwardVelocity = Vector3.Scale (velocity, new Vector3 (1f, 0f, 1f));
-            for (int i = 0; i < numOverlaps; i++) {
-
-                Vector3 direction;
-                float distance;
-
-                if (Physics.ComputePenetration (collider, origin,
-                    Quaternion.identity, _colliders [i], _colliders [i].transform.position,
-                    _colliders [i].transform.rotation, out direction, out distance)) {
-                    
-                    // Step offset
-                    if (stepOffset > 0f && surfer != null && surfer.moveData.useStepOffset)
-                        if (StepOffset (collider, _colliders [i], ref origin, ref velocity, rigidbodyPushForce, velocityMultiplier, stepOffset, direction, distance, forwardVelocity, surfer))
-                            return;
-
-                    // Handle collision
-                    direction.Normalize ();
-                    Vector3 penetrationVector = direction * distance;
-                    Vector3 velocityProjected = Vector3.Project (velocity, -direction);
-                    velocityProjected.y = 0; // don't touch y velocity, we need it to calculate fall damage elsewhere
-                    origin += penetrationVector;
-                    velocity -= velocityProjected * velocityMultiplier;
-
-                    Rigidbody rb = _colliders [i].GetComponentInParent<Rigidbody> ();
-                    if (rb != null && !rb.isKinematic)
-                        rb.AddForceAtPosition (velocityProjected * velocityMultiplier * rigidbodyPushForce, origin, ForceMode.Impulse);
+                    numOverlaps = Physics.OverlapBoxNonAlloc(origin, collider.bounds.extents, _colliders,
+                        Quaternion.identity, groundLayerMask, QueryTriggerInteraction.Ignore);
 
                 }
 
-            }
+                Vector3 forwardVelocity = Vector3.Scale(velocity, new Vector3(1f, 0f, 1f));
+                for (int i = 0; i < numOverlaps; i++)
+                {
+
+                if (_colliders[i].excludeLayers != Convert.ToInt32("10000000000000000000000000000000", 2))
+                {
+                    Vector3 direction;
+                    float distance;
+
+                    if (Physics.ComputePenetration(collider, origin,
+                        Quaternion.identity, _colliders[i], _colliders[i].transform.position,
+                        _colliders[i].transform.rotation, out direction, out distance))
+                    {
+
+                        // Step offset
+                        if (stepOffset > 0f && surfer != null && surfer.moveData.useStepOffset)
+                            if (StepOffset(collider, _colliders[i], ref origin, ref velocity, rigidbodyPushForce, velocityMultiplier, stepOffset, direction, distance, forwardVelocity, surfer))
+                                return;
+
+                        // Handle collision
+                        direction.Normalize();
+                        Vector3 penetrationVector = direction * distance;
+                        Vector3 velocityProjected = Vector3.Project(velocity, -direction);
+                        velocityProjected.y = 0; // don't touch y velocity, we need it to calculate fall damage elsewhere
+                        origin += penetrationVector;
+                        velocity -= velocityProjected * velocityMultiplier;
+
+                        Rigidbody rb = _colliders[i].GetComponentInParent<Rigidbody>();
+                        if (rb != null && !rb.isKinematic)
+                            rb.AddForceAtPosition(velocityProjected * velocityMultiplier * rigidbodyPushForce, origin, ForceMode.Impulse);
+
+                    }
+                }
+
+                }
 
         }
 

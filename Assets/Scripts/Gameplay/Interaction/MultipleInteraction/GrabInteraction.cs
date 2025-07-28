@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using TMPro;
+using UnityEditor.UIElements;
 using UnityEngine;
-using static UnityEngine.Rendering.DebugUI;
+using System;
 
 public class GrabInteraction : Interactable
 {
@@ -24,8 +25,9 @@ public class GrabInteraction : Interactable
         {
             if(rb.mass < 20)
             {
-                
+                coll.excludeLayers = Convert.ToInt32("10000000000000000000000000000000", 2);
             }
+            //SetDrive(true); //Enable the joint drive when holding the object
             joint.connectedBody = rb;
             Disconnected = false;
         } else
@@ -52,10 +54,7 @@ public class GrabInteraction : Interactable
         Vector3 Direction = Camera.main.transform.forward; //Get the camera direction
 
         Vector3 worldPoint = Origin + (Direction * Dist); //Calculate the world position based on the distance
-        Vector3 localPoint = transform.InverseTransformPoint(worldPoint); //Convert world point to local point
-        localPoint.y += CamOffset.transform.localPosition.y;
-        
-        localPoint.x = 0;
+        Vector3 localPoint = joint.transform.InverseTransformPoint(worldPoint); //Convert world point to local point
         return localPoint;
     }
 
@@ -75,9 +74,62 @@ public class GrabInteraction : Interactable
         CurrentDistance = Mathf.Clamp(CurrentDistance, HoldRange.x, HoldRange.y); //Clamp the distance to the hold range
         if (!isInteracting && !Disconnected)
         {
+            coll.excludeLayers = Convert.ToInt32("00000000000000000000000000000000",2);
             joint.connectedBody = null; //Disconnect the joint if not interacting
+            //SetDrive(false); //Disable the joint drive when not holding the object
+            //joint.anchor = Vector3.zero; //Reset the joint anchor
             Disconnected = true;
         }
         base.Update();
+    }
+
+    void SetDrive(bool toggle)
+    {
+        JointDrive Posdrive;
+
+        if (toggle)
+        {
+            joint.xMotion = ConfigurableJointMotion.Limited;
+            joint.yMotion = ConfigurableJointMotion.Limited;
+            joint.zMotion = ConfigurableJointMotion.Limited;
+
+            Posdrive = new JointDrive
+            {
+                positionSpring = 300f,
+                positionDamper = 100f,
+                maximumForce = Mathf.Infinity
+            };
+
+            JointDrive AngDrive = new JointDrive
+            {
+                positionSpring = 100f,
+                positionDamper = 20f,
+                maximumForce = Mathf.Infinity
+            };
+
+            joint.xDrive = Posdrive;
+            joint.yDrive = Posdrive;
+            joint.zDrive = Posdrive;
+
+            joint.angularXDrive = AngDrive;
+            joint.angularYZDrive = AngDrive;
+        } else
+        {
+            joint.xMotion = ConfigurableJointMotion.Free;
+            joint.yMotion = ConfigurableJointMotion.Free;
+            joint.zMotion = ConfigurableJointMotion.Free;
+            Posdrive = new JointDrive
+            {
+                positionSpring = 0f,
+                positionDamper = 0f,
+                maximumForce = Mathf.Infinity
+            };
+
+            joint.xDrive = Posdrive;
+            joint.yDrive = Posdrive;
+            joint.zDrive = Posdrive;
+            joint.angularXDrive = Posdrive;
+            joint.angularYZDrive = Posdrive;
+        }
     }
 }
