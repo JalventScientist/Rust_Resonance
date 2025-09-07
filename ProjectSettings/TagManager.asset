@@ -13,6 +13,7 @@ TagManager:
   - Interactable
   - SignalList
   - IndicatorList
+  - PauseIndicator
   layers:
   - Default
   - TransparentFX

@@ -2734,9 +2734,13 @@ MonoBehaviour:
   JitterSize: 1
   JitterPos: 1
   JitterRotation: 0
+  JitterText: 1
+  ClickBack: 1
   SizeJitterAmount: {x: 0.02, y: 0.1, z: 1}
   PositionJitterAmount: {x: 5, y: 5, z: 0}
   RotationJitterAmount: {x: 0, y: 0, z: 0}
+  Texts:
+  - SETTINGS
 --- !u!114 &303617647
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4337,8 +4341,8 @@ RectTransform:
   m_GameObject: {fileID: 499017441}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.65, y: 0.65, z: 0.65}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1078804332}
   - {fileID: 1204070629}
@@ -4350,7 +4354,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -707.3, y: -160.27002}
+  m_AnchoredPosition: {x: -806.57, y: -53.9}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &521788406
@@ -4813,9 +4817,14 @@ MonoBehaviour:
   JitterSize: 1
   JitterPos: 1
   JitterRotation: 0
+  JitterText: 1
+  ClickBack: 0
   SizeJitterAmount: {x: 0.02, y: 0.1, z: 1}
   PositionJitterAmount: {x: 5, y: 5, z: 0}
   RotationJitterAmount: {x: 0, y: 0, z: 0}
+  Texts:
+  - STAY HERE
+  - DONT QUIT
 --- !u!114 &580475367
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5214,16 +5223,16 @@ RectTransform:
   m_GameObject: {fileID: 705016182}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.655, y: 0.655, z: 0.655}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1151291660}
   m_Father: {fileID: 496543274}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -296.12, y: 320.7}
-  m_SizeDelta: {x: 799.31, y: 258.24}
+  m_AnchoredPosition: {x: -503.23, y: 320.7}
+  m_SizeDelta: {x: 825.1, y: 276.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &705016184
 MonoBehaviour:
@@ -5473,9 +5482,15 @@ MonoBehaviour:
   JitterSize: 1
   JitterPos: 1
   JitterRotation: 0
+  JitterText: 1
+  ClickBack: 0
   SizeJitterAmount: {x: 0.02, y: 0.1, z: 1}
   PositionJitterAmount: {x: 5, y: 5, z: 0}
   RotationJitterAmount: {x: 0, y: 0, z: 0}
+  Texts:
+  - SAVOR THE MOMENT
+  - A NIGHT TO REMEMBER
+  - DON'T MISS IT
 --- !u!114 &727076332
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8624,8 +8639,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 49.7}
-  m_SizeDelta: {x: 552.6, y: 50}
+  m_AnchoredPosition: {x: 0, y: 31.7}
+  m_SizeDelta: {x: 631.1, y: 112.8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1151291661
 MonoBehaviour:
@@ -8642,9 +8657,13 @@ MonoBehaviour:
   JitterSize: 1
   JitterPos: 1
   JitterRotation: 0
-  SizeJitterAmount: {x: 0, y: 0, z: 0}
-  PositionJitterAmount: {x: 0, y: 0, z: 0}
+  JitterText: 1
+  ClickBack: 1
+  SizeJitterAmount: {x: 0.3, y: 0.6, z: 0}
+  PositionJitterAmount: {x: 10, y: 10, z: 0}
   RotationJitterAmount: {x: 0, y: 0, z: 0}
+  Texts:
+  - PAUSED
 --- !u!114 &1151291662
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8692,8 +8711,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 87.2
-  m_fontSizeBase: 87.2
+  m_fontSize: 132.5
+  m_fontSizeBase: 132.5
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -9643,7 +9662,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: -106.2, y: 238.1}
-  m_SizeDelta: {x: 247.6, y: 70.3}
+  m_SizeDelta: {x: 260.5, y: 70.3}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &1368012188
 MonoBehaviour:
@@ -9742,9 +9761,13 @@ MonoBehaviour:
   JitterSize: 1
   JitterPos: 1
   JitterRotation: 0
+  JitterText: 1
+  ClickBack: 1
   SizeJitterAmount: {x: 0.02, y: 0.1, z: 1}
   PositionJitterAmount: {x: 5, y: 5, z: 0}
   RotationJitterAmount: {x: 0, y: 0, z: 0}
+  Texts:
+  - RESUME
 --- !u!1 &1410069943
 GameObject:
   m_ObjectHideFlags: 0
