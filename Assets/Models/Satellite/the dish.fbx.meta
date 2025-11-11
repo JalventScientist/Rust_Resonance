@@ -7,8 +7,148 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Antenna
+    second: {fileID: 2100000, guid: 673fb17dbbac325409686637610454cf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Bolts
+    second: {fileID: 2100000, guid: ef9c30ed20ba85f47913a72177c36f6c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CounterTruss
+    second: {fileID: 2100000, guid: 2abbb9041cdf0cd428b539db8c46cfc6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CounterweightLarge
+    second: {fileID: 2100000, guid: b468308b0b47b9549a406e27fabe1975, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CounterweightSmall
+    second: {fileID: 2100000, guid: 1e03867bd0ecd4448be439537f075931, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CylinderHinge
+    second: {fileID: 2100000, guid: 07461065d57ac064db07c5663ddd5192, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DeBlokk
+    second: {fileID: 2100000, guid: 4c9725c3d044e2847a590d6d222b57d7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DishFrame
+    second: {fileID: 2100000, guid: 9210860ea0d07494ebb2938442e54d58, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DishMesh
+    second: {fileID: 2100000, guid: 2cb67a47b5a91b64e972da16e3d53f12, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DishSolid
+    second: {fileID: 2100000, guid: 699b7d07642fc1e4f884aa60586cf697, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DishTruss
+    second: {fileID: 2100000, guid: 2be59e562ee6aad4182192b108da7af2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Extension
+    second: {fileID: 2100000, guid: 36eac0558002374438555dc837d46385, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Fence
+    second: {fileID: 2100000, guid: 6f38280b23b0f84458414661f348ea7e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Frame
+    second: {fileID: 2100000, guid: 6520d278aa6a9f34594e655d9c632542, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hinge supports
+    second: {fileID: 2100000, guid: 9b240ef1bfbb2394aae3687305ccd3c5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: HingeController
+    second: {fileID: 2100000, guid: 5b6f0e83700b6be4699a8b7a4076ddab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: HingerJointOut
+    second: {fileID: 2100000, guid: bab81cccbdf565d47afa4200c8466efe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: HozController
+    second: {fileID: 2100000, guid: 6e0662a97c113f64cb59cb0db2fdc549, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Light
     second: {fileID: 2100000, guid: 933721e8e5cd2e2429a6cba7ac177a68, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LightFrame
+    second: {fileID: 2100000, guid: 5d3cc464e51175f4c9cc34196083d6a9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MainPlatform
+    second: {fileID: 2100000, guid: f5b94f8c07724b8439db2d47347f9b0b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Platform
+    second: {fileID: 2100000, guid: b5d8186eab2af334d8b7a23e8ec9008c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Receiver
+    second: {fileID: 2100000, guid: 07ba5dcefe96ce046a3da4b422358b18, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SecondaryReflector
+    second: {fileID: 2100000, guid: af30dd899ac3a0744b6dc60fe732665b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SmallBuilds
+    second: {fileID: 2100000, guid: 6df1673d3e76e734f9901b6a41a2c81b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SmallSupport
+    second: {fileID: 2100000, guid: 9fadb90e9ecc41847a8ab61c0b019ad6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SupportPlatform
+    second: {fileID: 2100000, guid: 6e19053d9c664ce43ad45163d4d543d1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WiringFrame
+    second: {fileID: 2100000, guid: f2dd01bb6db5a0c428e0d0fef481ff90, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: docks
+    second: {fileID: 2100000, guid: 5b9f79f313db20b44974b98f1c717461, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -11183,6 +11183,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: the dish
       objectReference: {fileID: 0}
+    - target: {fileID: 3426550016500404088, guid: d3040d48f5ce6dd4c9c4d0b473518e99, type: 3}
+      propertyPath: m_StaticShadowCaster
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
